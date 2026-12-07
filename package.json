@@ -1,0 +1,28 @@
+{
+  "name": "antigravity-plugin-local-orchestrator",
+  "version": "1.4.0",
+  "description": "Antigravity 本地大模型编排器插件：接入 llama-swap / Ollama / vLLM 或任意 OpenAI 兼容本地 API，将重上下文子任务下放给本地模型执行，大幅节省云端 Token。",
+  "main": "dist/server.cjs",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "keywords": [
+    "antigravity",
+    "antigravity-plugin",
+    "mcp",
+    "mcp-app",
+    "local-llm",
+    "llama-swap",
+    "orchestrator"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sankerXD/antigravity-plugin-local-orchestrator.git"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>本地编排器 · Local Orchestrator</title>
+  <style>/*__INLINE_CSS__*/</style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon">LO</div>
+        <div class="brand-title">本地编排器</div>
+      </div>
+      <button type="button" class="conn-pill" id="connPill" title="点击打开连接设置">
+        <span class="dot" id="connDot"></span>
+        <span id="connLabel">检查连接...</span>
+      </button>
+    </div>
+
+    <div id="toastBanner" class="banner hidden" role="status" aria-live="polite"></div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="console" role="tab">编排控制</button>
+      <button type="button" class="tab-btn" data-tab="tasks" role="tab">任务记录</button>
+      <button type="button" class="tab-btn" data-tab="settings" role="tab">连接设置</button>
+    </div>
+
+    <!-- TAB 1: CONSOLE -->
+    <section id="tab-console" style="display:flex;flex-direction:column;gap:10px;">
+      <div id="runningTasksCard" class="card running-card hidden">
+        <div id="runningTasksList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">选择本地大模型 <span class="badge" id="modelCountBadge">0 个模型</span></div>
+          <button type="button" class="btn btn-sm" id="refreshModelsBtn">刷新列表</button>
+        </div>
+
+        <div id="modelList" class="model-list"></div>
+
+        <div id="modelEmptyState" class="empty-state hidden">
+          <div class="muted">尚未获取到可用模型。请先在「连接设置」中填入本地 API 地址并测试连接。</div>
+          <button type="button" class="btn btn-sm" id="goSettingsBtn">前往连接设置 →</button>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm grow" id="warmupBtn" title="发送最小请求让 llama-swap 提前把模型加载到显存">🔥 预热加载所选模型</button>
+          <button type="button" class="btn btn-sm hidden" id="unloadBtn" title="调用 llama-swap /unload 卸载当前模型释放显存">🧊 释放显存</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">本地 Worker 权限上限</div>
+        </div>
+        <div class="seg-group">
+          <button type="button" class="seg-btn" data-perm="read_only">
+            <span class="seg-title">🔍 只读调研</span>
+            <span class="seg-sub">读文件 / 搜索</span>
+          </button>
+          <button type="button" class="seg-btn" data-perm="edit_files">
+            <span class="seg-title">✏️ 读写文件</span>
+            <span class="seg-sub">+ 改写代码</span>
+          </button>
+          <button type="button" class="seg-btn" data-perm="full_exec">
+            <span class="seg-title">⚡ 完整执行</span>
+            <span class="seg-sub">+ 终端命令</span>
+          </button>
+        </div>
+        <div class="tiny" id="permDesc"></div>
+      </div>
+
+      <div class="card" id="orchestratorCard">
+        <div class="card-head">
+          <div class="card-title">Antigravity Orchestrator 模式</div>
+          <span class="badge accent">省云端 Token</span>
+        </div>
+        <div class="muted" id="orchestratorDesc">开启后，Antigravity 作为主控编排器将重上下文子任务派发给本地模型，本地跑完工具循环后只汇报精简结果。</div>
+        <button type="button" class="btn btn-primary" id="enableOrchestratorBtn">🚀 开启本会话 Orchestrator 模式</button>
+        <div class="btn-row hidden" id="orchestratorSecondaryRow">
+          <button type="button" class="btn btn-sm grow" id="quickDispatchBtn">🧭 让本地模型速览当前项目</button>
+          <button type="button" class="btn btn-sm btn-danger" id="disableOrchestratorBtn">⏸️ 关闭模式</button>
+        </div>
+        <label class="check-row" style="margin-top:2px;">
+          <input type="checkbox" id="autoEnableAlwaysCheckbox" />
+          <span class="tiny">所有新会话默认自动开启（无需每次手动点）</span>
+        </label>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="statTasks">0</div>
+          <div class="stat-lbl">累计派发任务</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statLocalTokens">0</div>
+          <div class="stat-lbl">本地承载 Tokens</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statSavedTokens">0</div>
+          <div class="stat-lbl">预估省云端 Tokens</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TASKS -->
+    <section id="tab-tasks" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🧪 本地直测（0 云端 Token）</div>
+        </div>
+        <div class="field">
+          <textarea class="textarea" id="quickTestPrompt" rows="2" placeholder="直接发一句话给当前选中的本地模型测试连通与推理速度..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm grow" id="runQuickTestBtn">⚡ 发送直测</button>
+        </div>
+        <div id="quickTestOutput" class="hidden"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">任务执行历史</div>
+          <button type="button" class="btn btn-sm" id="clearHistoryBtn">清空记录</button>
+        </div>
+        <div id="taskHistoryList" style="display:flex;flex-direction:column;gap:7px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SETTINGS -->
+    <section id="tab-settings" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">本地模型 API 连接</div>
+          <span class="badge">OpenAI 兼容 / llama-swap</span>
+        </div>
+
+        <div class="field">
+          <label for="cfgBaseUrl">API 地址 (Base URL)</label>
+          <input type="url" class="input mono" id="cfgBaseUrl" placeholder="http://127.0.0.1:8080/v1" autocomplete="off" />
+          <div class="tiny">支持填写带或不带 <code>/v1</code> 的地址；确认连接后会自动拉取 <code>/v1/models</code> 并识别 llama-swap 运行状态。</div>
+        </div>
+
+        <div class="field">
+          <label for="cfgApiKey">API Key（可选）</label>
+          <div class="input-group">
+            <input type="password" class="input mono" id="cfgApiKey" placeholder="本地 llama-swap 通常可留空" autocomplete="new-password" />
+            <button type="button" class="btn btn-sm" id="toggleApiKeyBtn">显示</button>
+          </div>
+          <label class="check-row hidden" id="cfgClearApiKeyWrap" style="margin-top:3px;">
+            <input type="checkbox" id="cfgClearApiKey" />
+            <span class="tiny">保存时清除已存储的 API Key</span>
+          </label>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="testConnBtn">🔌 保存并测试连接（自动获取可用模型）</button>
+
+        <div id="connTestResult" class="banner hidden"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">高级执行参数</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="cfgMaxTurns">最大工具步数 (1-40)</label>
+            <input type="number" class="input" id="cfgMaxTurns" min="1" max="40" value="16" />
+          </div>
+          <div class="field">
+            <label for="cfgTimeoutSec">单轮超时秒数 (15-600)</label>
+            <input type="number" class="input" id="cfgTimeoutSec" min="15" max="600" value="300" />
+          </div>
+          <div class="field">
+            <label for="cfgMaxTokens">单轮最大输出 Tokens (最大 128K)</label>
+            <input type="number" class="input" id="cfgMaxTokens" min="256" max="131072" step="256" value="16384" />
+          </div>
+          <div class="field">
+            <label for="cfgTemperature">采样温度 (0-2)</label>
+            <input type="number" class="input" id="cfgTemperature" min="0" max="2" step="0.05" value="1" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cfgReasoningEffort">思考等级 (Reasoning Effort)</label>
+          <select class="select" id="cfgReasoningEffort">
+            <option value="">跟随服务端默认（推荐）</option>
+            <option value="none">关闭思考 (none)</option>
+            <option value="low">低 (low)</option>
+            <option value="medium">中 (medium)</option>
+            <option value="high">高 (high)</option>
+          </select>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="cfgStripThinking" checked />
+          <span>自动过滤 &lt;think&gt; 思考过程再汇报给 Antigravity（更省云端 Token）</span>
+        </label>
+
+        <div class="field">
+          <label for="cfgSystemPromptExtra">附加本地 Worker 系统规则（可选）</label>
+          <textarea class="textarea" id="cfgSystemPromptExtra" rows="2" placeholder="例如：回复一律使用中文；修改代码后必须检查语法错误..."></textarea>
+        </div>
+
+        <button type="button" class="btn" id="saveAdvancedBtn">💾 保存高级参数</button>
+      </div>
+    </section>
+  </div>
+
+  <script>/*__INLINE_JS__*/</script>
+</body>
+</html>

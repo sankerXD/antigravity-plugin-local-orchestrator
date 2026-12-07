@@ -1,0 +1,44 @@
+import fs from "node:fs";
+import path from "node:path";
+import esbuild from "esbuild";
+
+const root = process.cwd();
+const outDir = process.env.OUT_DIR || path.join(root, "dist");
+fs.mkdirSync(outDir, { recursive: true });
+
+// 1. Bundle MCP server to standalone CJS
+await esbuild.build({
+  entryPoints: [path.join(root, "src/server.mjs")],
+  outfile: path.join(outDir, "server.cjs"),
+  bundle: true,
+  platform: "node",
+  target: "node20",
+  format: "cjs",
+  sourcemap: false,
+  minify: false,
+});
+
+// 2. Bundle MCP App client JS to self-contained IIFE and inline into single HTML
+const jsResult = await esbuild.build({
+  entryPoints: [path.join(root, "src/app.js")],
+  bundle: true,
+  platform: "browser",
+  target: "es2022",
+  format: "iife",
+  minify: true,
+  write: false,
+});
+
+const bundledJs = jsResult.outputFiles[0].text;
+const css = fs.readFileSync(path.join(root, "src/app.css"), "utf8");
+const tmpl = fs.readFileSync(path.join(root, "src/app.html.tmpl"), "utf8");
+
+const finalHtml = tmpl
+  .replace("/*__INLINE_CSS__*/", () => css)
+  .replace("/*__INLINE_JS__*/", () => bundledJs.replace(/<\/script>/gi, "<\\/script>"));
+
+fs.writeFileSync(path.join(outDir, "app.html"), finalHtml, "utf8");
+
+const serverSize = fs.statSync(path.join(outDir, "server.cjs")).size;
+const htmlSize = fs.statSync(path.join(outDir, "app.html")).size;
+console.log(`Built server.cjs (${Math.round(serverSize / 1024)} KB) and app.html (${Math.round(htmlSize / 1024)} KB) -> ${outDir}`);
