@@ -32,9 +32,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// ../local-orchestrator-build/node_modules/ajv/dist/compile/codegen/code.js
+// node_modules/ajv/dist/compile/codegen/code.js
 var require_code = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/compile/codegen/code.js"(exports2) {
+  "node_modules/ajv/dist/compile/codegen/code.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.regexpCode = exports2.getEsmExportName = exports2.getProperty = exports2.safeStringify = exports2.stringify = exports2.strConcat = exports2.addCodeArg = exports2.str = exports2._ = exports2.nil = exports2._Code = exports2.Name = exports2.IDENTIFIER = exports2._CodeOrName = void 0;
@@ -186,9 +186,9 @@ var require_code = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/compile/codegen/scope.js
+// node_modules/ajv/dist/compile/codegen/scope.js
 var require_scope = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/compile/codegen/scope.js"(exports2) {
+  "node_modules/ajv/dist/compile/codegen/scope.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.ValueScope = exports2.ValueScopeName = exports2.Scope = exports2.varKinds = exports2.UsedValueState = void 0;
@@ -331,9 +331,9 @@ var require_scope = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/compile/codegen/index.js
+// node_modules/ajv/dist/compile/codegen/index.js
 var require_codegen = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/compile/codegen/index.js"(exports2) {
+  "node_modules/ajv/dist/compile/codegen/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.or = exports2.and = exports2.not = exports2.CodeGen = exports2.operators = exports2.varKinds = exports2.ValueScopeName = exports2.ValueScope = exports2.Scope = exports2.Name = exports2.regexpCode = exports2.stringify = exports2.getProperty = exports2.nil = exports2.strConcat = exports2.str = exports2._ = void 0;
@@ -1051,9 +1051,9 @@ var require_codegen = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/compile/util.js
+// node_modules/ajv/dist/compile/util.js
 var require_util = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/compile/util.js"(exports2) {
+  "node_modules/ajv/dist/compile/util.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.checkStrictMode = exports2.getErrorPath = exports2.Type = exports2.useFunc = exports2.setEvaluated = exports2.evaluatedPropsToName = exports2.mergeEvaluated = exports2.eachItem = exports2.unescapeJsonPointer = exports2.escapeJsonPointer = exports2.escapeFragment = exports2.unescapeFragment = exports2.schemaRefOrVal = exports2.schemaHasRulesButRef = exports2.schemaHasRules = exports2.checkUnknownRules = exports2.alwaysValidSchema = exports2.toHash = void 0;
@@ -1218,9 +1218,9 @@ var require_util = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/compile/names.js
+// node_modules/ajv/dist/compile/names.js
 var require_names = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/compile/names.js"(exports2) {
+  "node_modules/ajv/dist/compile/names.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -1257,9 +1257,9 @@ var require_names = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/compile/errors.js
+// node_modules/ajv/dist/compile/errors.js
 var require_errors = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/compile/errors.js"(exports2) {
+  "node_modules/ajv/dist/compile/errors.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.extendErrors = exports2.resetErrorsCount = exports2.reportExtraError = exports2.reportError = exports2.keyword$DataError = exports2.keywordError = void 0;
@@ -1379,9 +1379,9 @@ var require_errors = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/compile/validate/boolSchema.js
+// node_modules/ajv/dist/compile/validate/boolSchema.js
 var require_boolSchema = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/compile/validate/boolSchema.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/boolSchema.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.boolOrEmptySchema = exports2.topBoolOrEmptySchema = void 0;
@@ -1430,9 +1430,9 @@ var require_boolSchema = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/compile/rules.js
+// node_modules/ajv/dist/compile/rules.js
 var require_rules = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/compile/rules.js"(exports2) {
+  "node_modules/ajv/dist/compile/rules.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getRules = exports2.isJSONType = void 0;
@@ -1461,9 +1461,9 @@ var require_rules = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/compile/validate/applicability.js
+// node_modules/ajv/dist/compile/validate/applicability.js
 var require_applicability = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/compile/validate/applicability.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/applicability.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.shouldUseRule = exports2.shouldUseGroup = exports2.schemaHasRulesForType = void 0;
@@ -1484,9 +1484,9 @@ var require_applicability = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/compile/validate/dataType.js
+// node_modules/ajv/dist/compile/validate/dataType.js
 var require_dataType = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/compile/validate/dataType.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/dataType.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.reportTypeError = exports2.checkDataTypes = exports2.checkDataType = exports2.coerceAndCheckDataType = exports2.getJSONTypes = exports2.getSchemaTypes = exports2.DataType = void 0;
@@ -1668,9 +1668,9 @@ var require_dataType = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/compile/validate/defaults.js
+// node_modules/ajv/dist/compile/validate/defaults.js
 var require_defaults = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/compile/validate/defaults.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/defaults.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.assignDefaults = void 0;
@@ -1705,9 +1705,9 @@ var require_defaults = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/code.js
+// node_modules/ajv/dist/vocabularies/code.js
 var require_code2 = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/code.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/code.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateUnion = exports2.validateArray = exports2.usePattern = exports2.callValidateCode = exports2.schemaProperties = exports2.allSchemaProperties = exports2.noPropertyInData = exports2.propertyInData = exports2.isOwnProperty = exports2.hasPropFunc = exports2.reportMissingProp = exports2.checkMissingProp = exports2.checkReportMissingProp = void 0;
@@ -1838,9 +1838,9 @@ var require_code2 = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/compile/validate/keyword.js
+// node_modules/ajv/dist/compile/validate/keyword.js
 var require_keyword = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/compile/validate/keyword.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/keyword.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateKeywordUsage = exports2.validSchemaType = exports2.funcKeywordCode = exports2.macroKeywordCode = void 0;
@@ -1956,9 +1956,9 @@ var require_keyword = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/compile/validate/subschema.js
+// node_modules/ajv/dist/compile/validate/subschema.js
 var require_subschema = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/compile/validate/subschema.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/subschema.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.extendSubschemaMode = exports2.extendSubschemaData = exports2.getSubschema = void 0;
@@ -2039,9 +2039,9 @@ var require_subschema = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/fast-deep-equal/index.js
+// node_modules/fast-deep-equal/index.js
 var require_fast_deep_equal = __commonJS({
-  "../local-orchestrator-build/node_modules/fast-deep-equal/index.js"(exports2, module2) {
+  "node_modules/fast-deep-equal/index.js"(exports2, module2) {
     "use strict";
     module2.exports = function equal(a, b) {
       if (a === b) return true;
@@ -2074,9 +2074,9 @@ var require_fast_deep_equal = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/json-schema-traverse/index.js
+// node_modules/json-schema-traverse/index.js
 var require_json_schema_traverse = __commonJS({
-  "../local-orchestrator-build/node_modules/json-schema-traverse/index.js"(exports2, module2) {
+  "node_modules/json-schema-traverse/index.js"(exports2, module2) {
     "use strict";
     var traverse = module2.exports = function(schema, opts, cb) {
       if (typeof opts == "function") {
@@ -2162,9 +2162,9 @@ var require_json_schema_traverse = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/compile/resolve.js
+// node_modules/ajv/dist/compile/resolve.js
 var require_resolve = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/compile/resolve.js"(exports2) {
+  "node_modules/ajv/dist/compile/resolve.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getSchemaRefs = exports2.resolveUrl = exports2.normalizeId = exports2._getFullPath = exports2.getFullPath = exports2.inlineRef = void 0;
@@ -2318,9 +2318,9 @@ var require_resolve = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/compile/validate/index.js
+// node_modules/ajv/dist/compile/validate/index.js
 var require_validate = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/compile/validate/index.js"(exports2) {
+  "node_modules/ajv/dist/compile/validate/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getData = exports2.KeywordCxt = exports2.validateFunctionCode = void 0;
@@ -2826,9 +2826,9 @@ var require_validate = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/runtime/validation_error.js
+// node_modules/ajv/dist/runtime/validation_error.js
 var require_validation_error = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/runtime/validation_error.js"(exports2) {
+  "node_modules/ajv/dist/runtime/validation_error.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var ValidationError = class extends Error {
@@ -2842,9 +2842,9 @@ var require_validation_error = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/compile/ref_error.js
+// node_modules/ajv/dist/compile/ref_error.js
 var require_ref_error = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/compile/ref_error.js"(exports2) {
+  "node_modules/ajv/dist/compile/ref_error.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var resolve_1 = require_resolve();
@@ -2859,9 +2859,9 @@ var require_ref_error = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/compile/index.js
+// node_modules/ajv/dist/compile/index.js
 var require_compile = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/compile/index.js"(exports2) {
+  "node_modules/ajv/dist/compile/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.resolveSchema = exports2.getCompilingSchema = exports2.resolveRef = exports2.compileSchema = exports2.SchemaEnv = void 0;
@@ -3083,9 +3083,9 @@ var require_compile = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/refs/data.json
+// node_modules/ajv/dist/refs/data.json
 var require_data = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/refs/data.json"(exports2, module2) {
+  "node_modules/ajv/dist/refs/data.json"(exports2, module2) {
     module2.exports = {
       $id: "https://raw.githubusercontent.com/ajv-validator/ajv/master/lib/refs/data.json#",
       description: "Meta-schema for $data reference (JSON AnySchema extension proposal)",
@@ -3102,9 +3102,9 @@ var require_data = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/fast-uri/lib/utils.js
+// node_modules/fast-uri/lib/utils.js
 var require_utils = __commonJS({
-  "../local-orchestrator-build/node_modules/fast-uri/lib/utils.js"(exports2, module2) {
+  "node_modules/fast-uri/lib/utils.js"(exports2, module2) {
     "use strict";
     var isUUID = RegExp.prototype.test.bind(/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/iu);
     var isIPv4 = RegExp.prototype.test.bind(/^(?:(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)$/u);
@@ -3261,8 +3261,8 @@ var require_utils = __commonJS({
       }
       return ind;
     }
-    function removeDotSegments(path4) {
-      let input = path4;
+    function removeDotSegments(path5) {
+      let input = path5;
       const output = [];
       let nextSlash = -1;
       let len = 0;
@@ -3336,11 +3336,11 @@ var require_utils = __commonJS({
       }
       return output.join("");
     }
-    function removeDotSegmentsRelative(path4) {
-      if (path4 === "" || path4[0] === "/") {
-        return removeDotSegments(path4);
+    function removeDotSegmentsRelative(path5) {
+      if (path5 === "" || path5[0] === "/") {
+        return removeDotSegments(path5);
       }
-      const segments = path4.split("/");
+      const segments = path5.split("/");
       const last = segments.length - 1;
       const output = [];
       let trailingDirectory = false;
@@ -3636,9 +3636,9 @@ var require_utils = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/fast-uri/lib/schemes.js
+// node_modules/fast-uri/lib/schemes.js
 var require_schemes = __commonJS({
-  "../local-orchestrator-build/node_modules/fast-uri/lib/schemes.js"(exports2, module2) {
+  "node_modules/fast-uri/lib/schemes.js"(exports2, module2) {
     "use strict";
     var { isUUID } = require_utils();
     var URN_REG = /^([\da-z][\d\-a-z]{0,31}):((?:[\w!$'()*+,\-./:;=@]|%[\da-f]{2})+)$/iu;
@@ -3703,8 +3703,8 @@ var require_schemes = __commonJS({
       }
       if (wsComponent.resourceName) {
         const queryIndex = wsComponent.resourceName.indexOf("?");
-        const path4 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
-        wsComponent.path = path4 && path4 !== "/" ? path4 : void 0;
+        const path5 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
+        wsComponent.path = path5 && path5 !== "/" ? path5 : void 0;
         wsComponent.query = queryIndex === -1 ? void 0 : wsComponent.resourceName.slice(queryIndex + 1);
         wsComponent.resourceName = void 0;
       }
@@ -3847,9 +3847,9 @@ var require_schemes = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/fast-uri/index.js
+// node_modules/fast-uri/index.js
 var require_fast_uri = __commonJS({
-  "../local-orchestrator-build/node_modules/fast-uri/index.js"(exports2, module2) {
+  "node_modules/fast-uri/index.js"(exports2, module2) {
     "use strict";
     var { normalizeIPv6, removeDotSegments, removeDotSegmentsRelative, recomposeAuthority, normalizePercentEncoding, normalizePathEncoding, serializePathEncoding, normalizeQueryFragmentEncoding, encodeQuery, encodeFragment, reescapeHostDelimiters, isIPv4, nonSimpleDomain } = require_utils();
     var { SCHEMES, getSchemeHandler } = require_schemes();
@@ -4277,9 +4277,9 @@ var require_fast_uri = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/runtime/uri.js
+// node_modules/ajv/dist/runtime/uri.js
 var require_uri = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/runtime/uri.js"(exports2) {
+  "node_modules/ajv/dist/runtime/uri.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var uri = require_fast_uri();
@@ -4288,9 +4288,9 @@ var require_uri = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/core.js
+// node_modules/ajv/dist/core.js
 var require_core = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/core.js"(exports2) {
+  "node_modules/ajv/dist/core.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.CodeGen = exports2.Name = exports2.nil = exports2.stringify = exports2.str = exports2._ = exports2.KeywordCxt = void 0;
@@ -4899,9 +4899,9 @@ var require_core = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/core/id.js
+// node_modules/ajv/dist/vocabularies/core/id.js
 var require_id = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/core/id.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/core/id.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var def = {
@@ -4914,9 +4914,9 @@ var require_id = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/core/ref.js
+// node_modules/ajv/dist/vocabularies/core/ref.js
 var require_ref = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/core/ref.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/core/ref.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.callRef = exports2.getValidate = void 0;
@@ -5036,9 +5036,9 @@ var require_ref = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/core/index.js
+// node_modules/ajv/dist/vocabularies/core/index.js
 var require_core2 = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/core/index.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/core/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var id_1 = require_id();
@@ -5057,9 +5057,9 @@ var require_core2 = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/limitNumber.js
+// node_modules/ajv/dist/vocabularies/validation/limitNumber.js
 var require_limitNumber = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/limitNumber.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/limitNumber.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5089,9 +5089,9 @@ var require_limitNumber = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/multipleOf.js
+// node_modules/ajv/dist/vocabularies/validation/multipleOf.js
 var require_multipleOf = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/multipleOf.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/multipleOf.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5117,9 +5117,9 @@ var require_multipleOf = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/runtime/ucs2length.js
+// node_modules/ajv/dist/runtime/ucs2length.js
 var require_ucs2length = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/runtime/ucs2length.js"(exports2) {
+  "node_modules/ajv/dist/runtime/ucs2length.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     function ucs2length(str) {
@@ -5143,9 +5143,9 @@ var require_ucs2length = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/limitLength.js
+// node_modules/ajv/dist/vocabularies/validation/limitLength.js
 var require_limitLength = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/limitLength.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/limitLength.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5175,9 +5175,9 @@ var require_limitLength = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/pattern.js
+// node_modules/ajv/dist/vocabularies/validation/pattern.js
 var require_pattern = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/pattern.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/pattern.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -5212,9 +5212,9 @@ var require_pattern = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/limitProperties.js
+// node_modules/ajv/dist/vocabularies/validation/limitProperties.js
 var require_limitProperties = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/limitProperties.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/limitProperties.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5241,9 +5241,9 @@ var require_limitProperties = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/required.js
+// node_modules/ajv/dist/vocabularies/validation/required.js
 var require_required = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/required.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/required.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -5323,9 +5323,9 @@ var require_required = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/limitItems.js
+// node_modules/ajv/dist/vocabularies/validation/limitItems.js
 var require_limitItems = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/limitItems.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/limitItems.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5352,9 +5352,9 @@ var require_limitItems = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/runtime/equal.js
+// node_modules/ajv/dist/runtime/equal.js
 var require_equal = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/runtime/equal.js"(exports2) {
+  "node_modules/ajv/dist/runtime/equal.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var equal = require_fast_deep_equal();
@@ -5363,9 +5363,9 @@ var require_equal = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/uniqueItems.js
+// node_modules/ajv/dist/vocabularies/validation/uniqueItems.js
 var require_uniqueItems = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/uniqueItems.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/uniqueItems.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var dataType_1 = require_dataType();
@@ -5430,9 +5430,9 @@ var require_uniqueItems = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/const.js
+// node_modules/ajv/dist/vocabularies/validation/const.js
 var require_const = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/const.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/const.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5459,9 +5459,9 @@ var require_const = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/enum.js
+// node_modules/ajv/dist/vocabularies/validation/enum.js
 var require_enum = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/enum.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/enum.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5508,9 +5508,9 @@ var require_enum = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/index.js
+// node_modules/ajv/dist/vocabularies/validation/index.js
 var require_validation = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/validation/index.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/validation/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var limitNumber_1 = require_limitNumber();
@@ -5546,9 +5546,9 @@ var require_validation = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/additionalItems.js
+// node_modules/ajv/dist/vocabularies/applicator/additionalItems.js
 var require_additionalItems = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/additionalItems.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/additionalItems.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateAdditionalItems = void 0;
@@ -5599,9 +5599,9 @@ var require_additionalItems = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/items.js
+// node_modules/ajv/dist/vocabularies/applicator/items.js
 var require_items = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/items.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/items.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateTuple = void 0;
@@ -5656,9 +5656,9 @@ var require_items = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/prefixItems.js
+// node_modules/ajv/dist/vocabularies/applicator/prefixItems.js
 var require_prefixItems = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/prefixItems.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/prefixItems.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var items_1 = require_items();
@@ -5673,9 +5673,9 @@ var require_prefixItems = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/items2020.js
+// node_modules/ajv/dist/vocabularies/applicator/items2020.js
 var require_items2020 = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/items2020.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/items2020.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5708,9 +5708,9 @@ var require_items2020 = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/contains.js
+// node_modules/ajv/dist/vocabularies/applicator/contains.js
 var require_contains = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/contains.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/contains.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5802,9 +5802,9 @@ var require_contains = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/dependencies.js
+// node_modules/ajv/dist/vocabularies/applicator/dependencies.js
 var require_dependencies = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/dependencies.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/dependencies.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateSchemaDeps = exports2.validatePropertyDeps = exports2.error = void 0;
@@ -5896,9 +5896,9 @@ var require_dependencies = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/propertyNames.js
+// node_modules/ajv/dist/vocabularies/applicator/propertyNames.js
 var require_propertyNames = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/propertyNames.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/propertyNames.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -5939,9 +5939,9 @@ var require_propertyNames = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js
+// node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js
 var require_additionalProperties = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -6045,9 +6045,9 @@ var require_additionalProperties = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/properties.js
+// node_modules/ajv/dist/vocabularies/applicator/properties.js
 var require_properties = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/properties.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/properties.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var validate_1 = require_validate();
@@ -6103,9 +6103,9 @@ var require_properties = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/patternProperties.js
+// node_modules/ajv/dist/vocabularies/applicator/patternProperties.js
 var require_patternProperties = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/patternProperties.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/patternProperties.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -6177,9 +6177,9 @@ var require_patternProperties = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/not.js
+// node_modules/ajv/dist/vocabularies/applicator/not.js
 var require_not = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/not.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/not.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var util_1 = require_util();
@@ -6208,9 +6208,9 @@ var require_not = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/anyOf.js
+// node_modules/ajv/dist/vocabularies/applicator/anyOf.js
 var require_anyOf = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/anyOf.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/anyOf.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -6225,9 +6225,9 @@ var require_anyOf = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/oneOf.js
+// node_modules/ajv/dist/vocabularies/applicator/oneOf.js
 var require_oneOf = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/oneOf.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/oneOf.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -6283,9 +6283,9 @@ var require_oneOf = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/allOf.js
+// node_modules/ajv/dist/vocabularies/applicator/allOf.js
 var require_allOf = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/allOf.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/allOf.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var util_1 = require_util();
@@ -6310,9 +6310,9 @@ var require_allOf = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/if.js
+// node_modules/ajv/dist/vocabularies/applicator/if.js
 var require_if = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/if.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/if.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -6379,9 +6379,9 @@ var require_if = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/thenElse.js
+// node_modules/ajv/dist/vocabularies/applicator/thenElse.js
 var require_thenElse = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/thenElse.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/thenElse.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var util_1 = require_util();
@@ -6397,9 +6397,9 @@ var require_thenElse = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/index.js
+// node_modules/ajv/dist/vocabularies/applicator/index.js
 var require_applicator = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/applicator/index.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/applicator/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var additionalItems_1 = require_additionalItems();
@@ -6445,9 +6445,9 @@ var require_applicator = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/format/format.js
+// node_modules/ajv/dist/vocabularies/format/format.js
 var require_format = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/format/format.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/format/format.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -6535,9 +6535,9 @@ var require_format = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/format/index.js
+// node_modules/ajv/dist/vocabularies/format/index.js
 var require_format2 = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/format/index.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/format/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var format_1 = require_format();
@@ -6546,9 +6546,9 @@ var require_format2 = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/metadata.js
+// node_modules/ajv/dist/vocabularies/metadata.js
 var require_metadata = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/metadata.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/metadata.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.contentVocabulary = exports2.metadataVocabulary = void 0;
@@ -6569,9 +6569,9 @@ var require_metadata = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/draft7.js
+// node_modules/ajv/dist/vocabularies/draft7.js
 var require_draft7 = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/draft7.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/draft7.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var core_1 = require_core2();
@@ -6591,9 +6591,9 @@ var require_draft7 = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/discriminator/types.js
+// node_modules/ajv/dist/vocabularies/discriminator/types.js
 var require_types = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/discriminator/types.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/discriminator/types.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.DiscrError = void 0;
@@ -6605,9 +6605,9 @@ var require_types = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/vocabularies/discriminator/index.js
+// node_modules/ajv/dist/vocabularies/discriminator/index.js
 var require_discriminator = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/vocabularies/discriminator/index.js"(exports2) {
+  "node_modules/ajv/dist/vocabularies/discriminator/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -6710,9 +6710,9 @@ var require_discriminator = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/refs/json-schema-draft-07.json
+// node_modules/ajv/dist/refs/json-schema-draft-07.json
 var require_json_schema_draft_07 = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/refs/json-schema-draft-07.json"(exports2, module2) {
+  "node_modules/ajv/dist/refs/json-schema-draft-07.json"(exports2, module2) {
     module2.exports = {
       $schema: "http://json-schema.org/draft-07/schema#",
       $id: "http://json-schema.org/draft-07/schema#",
@@ -6867,9 +6867,9 @@ var require_json_schema_draft_07 = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv/dist/ajv.js
+// node_modules/ajv/dist/ajv.js
 var require_ajv = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv/dist/ajv.js"(exports2, module2) {
+  "node_modules/ajv/dist/ajv.js"(exports2, module2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.MissingRefError = exports2.ValidationError = exports2.CodeGen = exports2.Name = exports2.nil = exports2.stringify = exports2.str = exports2._ = exports2.KeywordCxt = exports2.Ajv = void 0;
@@ -6937,9 +6937,9 @@ var require_ajv = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv-formats/dist/formats.js
+// node_modules/ajv-formats/dist/formats.js
 var require_formats = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv-formats/dist/formats.js"(exports2) {
+  "node_modules/ajv-formats/dist/formats.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.formatNames = exports2.fastFormats = exports2.fullFormats = void 0;
@@ -7140,9 +7140,9 @@ var require_formats = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv-formats/dist/limit.js
+// node_modules/ajv-formats/dist/limit.js
 var require_limit = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv-formats/dist/limit.js"(exports2) {
+  "node_modules/ajv-formats/dist/limit.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.formatLimitDefinition = void 0;
@@ -7212,9 +7212,9 @@ var require_limit = __commonJS({
   }
 });
 
-// ../local-orchestrator-build/node_modules/ajv-formats/dist/index.js
+// node_modules/ajv-formats/dist/index.js
 var require_dist = __commonJS({
-  "../local-orchestrator-build/node_modules/ajv-formats/dist/index.js"(exports2, module2) {
+  "node_modules/ajv-formats/dist/index.js"(exports2, module2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var formats_1 = require_formats();
@@ -7241,12 +7241,12 @@ var require_dist = __commonJS({
         throw new Error(`Unknown format "${name}"`);
       return f;
     };
-    function addFormats(ajv, list, fs4, exportName) {
+    function addFormats(ajv, list, fs5, exportName) {
       var _a3;
       var _b;
       (_a3 = (_b = ajv.opts.code).formats) !== null && _a3 !== void 0 ? _a3 : _b.formats = (0, codegen_1._)`require("ajv-formats/dist/formats").${exportName}`;
       for (const f of list)
-        ajv.addFormat(f, fs4[f]);
+        ajv.addFormat(f, fs5[f]);
     }
     module2.exports = exports2 = formatsPlugin;
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -7255,11 +7255,11 @@ var require_dist = __commonJS({
 });
 
 // src/server.mjs
-var import_node_fs3 = __toESM(require("node:fs"), 1);
-var import_node_path3 = __toESM(require("node:path"), 1);
+var import_node_fs4 = __toESM(require("node:fs"), 1);
+var import_node_path4 = __toESM(require("node:path"), 1);
 var import_node_os = __toESM(require("node:os"), 1);
 
-// ../local-orchestrator-build/node_modules/zod/v4/core/util.js
+// node_modules/zod/v4/core/util.js
 var util_exports = {};
 __export(util_exports, {
   BIGINT_FORMAT_RANGES: () => BIGINT_FORMAT_RANGES,
@@ -7496,10 +7496,10 @@ function mergeDefs(...defs) {
 function cloneDef(schema) {
   return mergeDefs(schema._zod.def);
 }
-function getElementAtPath(obj, path4) {
-  if (!path4)
+function getElementAtPath(obj, path5) {
+  if (!path5)
     return obj;
-  return path4.reduce((acc, key) => acc?.[key], obj);
+  return path5.reduce((acc, key) => acc?.[key], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
@@ -7839,11 +7839,11 @@ function explicitlyAborted(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path4, issues) {
+function prefixIssues(path5, issues) {
   return issues.map((iss) => {
     var _a3;
     (_a3 = iss).path ?? (_a3.path = []);
-    iss.path.unshift(path4);
+    iss.path.unshift(path5);
     return iss;
   });
 }
@@ -8115,7 +8115,7 @@ function constantCatch(value) {
   return fn;
 }
 
-// ../local-orchestrator-build/node_modules/zod/v4/core/core.js
+// node_modules/zod/v4/core/core.js
 var _a;
 var _zodDesc = { value: void 0, enumerable: false };
 var _E = "captureStackTrace" in Error ? Error : null;
@@ -8233,7 +8233,7 @@ function config(newConfig) {
   return globalConfig;
 }
 
-// ../local-orchestrator-build/node_modules/zod/v4/core/errors.js
+// node_modules/zod/v4/core/errors.js
 function _getMessage() {
   const internals = this._zod;
   internals.message ?? (internals.message = JSON.stringify(internals.def, jsonStringifyReplacer, 2));
@@ -8301,16 +8301,16 @@ function flattenError(error2, mapper = (issue2) => issue2.message) {
 }
 function formatError(error2, mapper = (issue2) => issue2.message) {
   const fieldErrors = { _errors: [] };
-  const processError = (error3, path4 = []) => {
+  const processError = (error3, path5 = []) => {
     for (const issue2 of error3.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
-        issue2.errors.map((issues) => processError({ issues }, [...path4, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path5, ...issue2.path]));
       } else if (issue2.code === "invalid_key") {
-        processError({ issues: issue2.issues }, [...path4, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path5, ...issue2.path]);
       } else if (issue2.code === "invalid_element") {
-        processError({ issues: issue2.issues }, [...path4, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path5, ...issue2.path]);
       } else {
-        const fullpath = [...path4, ...issue2.path];
+        const fullpath = [...path5, ...issue2.path];
         if (fullpath.length === 0) {
           fieldErrors._errors.push(mapper(issue2));
         } else {
@@ -8348,7 +8348,7 @@ function formatError(error2, mapper = (issue2) => issue2.message) {
   return fieldErrors;
 }
 
-// ../local-orchestrator-build/node_modules/zod/v4/core/parse.js
+// node_modules/zod/v4/core/parse.js
 function finalizeParams(callee, params) {
   return { callee: params?.callee ?? callee, Err: params?.Err };
 }
@@ -8497,7 +8497,7 @@ var _safeDecodeAsync = (_Err) => async (schema, value, _ctx) => {
   return _safeParseAsync(_Err)(schema, value, _ctx);
 };
 
-// ../local-orchestrator-build/node_modules/zod/v4/core/regexes.js
+// node_modules/zod/v4/core/regexes.js
 var cuid = /^[cC][0-9a-z]{6,}$/;
 var cuid2 = /^[0-9a-z]+$/;
 var ulid = /^[0-7][0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{25}$/;
@@ -8556,7 +8556,7 @@ var _null = /^null$/i;
 var lowercase = /^[^A-Z]*$/;
 var uppercase = /^[^a-z]*$/;
 
-// ../local-orchestrator-build/node_modules/zod/v4/core/checks.js
+// node_modules/zod/v4/core/checks.js
 var $ZodCheck = /* @__PURE__ */ $constructor("$ZodCheck", (inst, def) => {
   var _a3;
   inst._zod ?? (inst._zod = {});
@@ -8876,7 +8876,7 @@ var $ZodCheckOverwrite = /* @__PURE__ */ $constructor("$ZodCheckOverwrite", (ins
   };
 });
 
-// ../local-orchestrator-build/node_modules/zod/v4/core/doc.js
+// node_modules/zod/v4/core/doc.js
 var Doc = class {
   constructor(args = [], closed = {}) {
     this.content = [];
@@ -8917,14 +8917,14 @@ ${content.join("\n")}
   }
 };
 
-// ../local-orchestrator-build/node_modules/zod/v4/core/versions.js
+// node_modules/zod/v4/core/versions.js
 var version = {
   major: 4,
   minor: 6,
   patch: 7
 };
 
-// ../local-orchestrator-build/node_modules/zod/v4/core/schemas.js
+// node_modules/zod/v4/core/schemas.js
 var $ZodType = /* @__PURE__ */ $constructor("$ZodType", (inst, def) => {
   var _a3;
   inst ?? (inst = {});
@@ -10591,7 +10591,7 @@ function handleRefineResult(result, payload, input, inst) {
   }
 }
 
-// ../local-orchestrator-build/node_modules/zod/v4/core/memoizer.js
+// node_modules/zod/v4/core/memoizer.js
 var $ZodCyclicError = class extends Error {
   constructor() {
     super(`Cannot parse a reference cycle that closes through a transform`);
@@ -10865,7 +10865,7 @@ function isBackEdge(ctx, value) {
   return backEdges !== void 0 && isRef(value) && backEdges.has(value);
 }
 
-// ../local-orchestrator-build/node_modules/zod/v4/locales/en.js
+// node_modules/zod/v4/locales/en.js
 var error = () => {
   const Sizable = {
     string: { unit: "characters", verb: "to have" },
@@ -10990,7 +10990,7 @@ function en_default() {
   };
 }
 
-// ../local-orchestrator-build/node_modules/zod/v4/core/registries.js
+// node_modules/zod/v4/core/registries.js
 var _a2;
 var $ZodRegistry = class {
   constructor() {
@@ -11038,7 +11038,7 @@ function registry() {
 (_a2 = globalThis).__zod_globalRegistry ?? (_a2.__zod_globalRegistry = registry());
 var globalRegistry = globalThis.__zod_globalRegistry;
 
-// ../local-orchestrator-build/node_modules/zod/v4/core/api.js
+// node_modules/zod/v4/core/api.js
 function snapshotChecks(def) {
   if (def.checks)
     def.checks = [...def.checks];
@@ -11565,7 +11565,7 @@ function _check(fn, params) {
   return ch;
 }
 
-// ../local-orchestrator-build/node_modules/zod/v4/core/to-json-schema.js
+// node_modules/zod/v4/core/to-json-schema.js
 function assignProps(target, ...sources) {
   for (const source of sources) {
     for (const key of Reflect.ownKeys(source)) {
@@ -12095,7 +12095,7 @@ var createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params) =
   return finalize(ctx, schema);
 };
 
-// ../local-orchestrator-build/node_modules/zod/v4/core/json-schema-processors.js
+// node_modules/zod/v4/core/json-schema-processors.js
 var narrowMin = (agg, key, value) => {
   if (agg[key] === void 0 || value > agg[key])
     agg[key] = value;
@@ -12633,7 +12633,7 @@ var optionalProcessor = (schema, ctx, _json, params) => {
   seen.ref = def.innerType;
 };
 
-// ../local-orchestrator-build/node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-compat.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-compat.js
 function isZ4Schema(s) {
   const schema = s;
   return !!schema._zod;
@@ -12696,7 +12696,7 @@ function getLiteralValue(schema) {
   return void 0;
 }
 
-// ../local-orchestrator-build/node_modules/zod/v4/classic/errors.js
+// node_modules/zod/v4/classic/errors.js
 var _installedErrorProtos = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
 function _lazyMethod(proto, key, make) {
   Object.defineProperty(proto, key, {
@@ -12741,7 +12741,7 @@ var ZodRealError = /* @__PURE__ */ $constructor("ZodError", initializer2, void 0
   Parent: Error
 });
 
-// ../local-orchestrator-build/node_modules/zod/v4/classic/parse.js
+// node_modules/zod/v4/classic/parse.js
 var parse2 = /* @__PURE__ */ _parse(ZodRealError);
 var parseAsync2 = /* @__PURE__ */ _parseAsync(ZodRealError);
 var safeParse3 = /* @__PURE__ */ _safeParse(ZodRealError);
@@ -12755,7 +12755,7 @@ var safeDecode2 = /* @__PURE__ */ _safeDecode(ZodRealError);
 var safeEncodeAsync2 = /* @__PURE__ */ _safeEncodeAsync(ZodRealError);
 var safeDecodeAsync2 = /* @__PURE__ */ _safeDecodeAsync(ZodRealError);
 
-// ../local-orchestrator-build/node_modules/zod/v4/classic/schemas.js
+// node_modules/zod/v4/classic/schemas.js
 function _ensureDefaultLocale() {
   if (!globalConfig.localeError)
     config(en_default());
@@ -13699,7 +13699,7 @@ function preprocess(fn, schema) {
   });
 }
 
-// ../local-orchestrator-build/node_modules/zod/v4/classic/iso.js
+// node_modules/zod/v4/classic/iso.js
 var iso_exports = {};
 __export(iso_exports, {
   ZodISODate: () => ZodISODate,
@@ -13724,7 +13724,7 @@ function duration2(params) {
   return _isoDuration(ZodISODuration, params);
 }
 
-// ../local-orchestrator-build/node_modules/@modelcontextprotocol/sdk/dist/esm/types.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/types.js
 var LATEST_PROTOCOL_VERSION = "2025-11-25";
 var SUPPORTED_PROTOCOL_VERSIONS = [LATEST_PROTOCOL_VERSION, "2025-06-18", "2025-03-26", "2024-11-05", "2024-10-07"];
 var RELATED_TASK_META_KEY = "io.modelcontextprotocol/related-task";
@@ -15243,15 +15243,15 @@ var UrlElicitationRequiredError = class extends McpError {
   }
 };
 
-// ../local-orchestrator-build/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/interfaces.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/interfaces.js
 function isTerminal(status) {
   return status === "completed" || status === "failed" || status === "cancelled";
 }
 
-// ../local-orchestrator-build/node_modules/zod-to-json-schema/dist/esm/parsers/string.js
+// node_modules/zod-to-json-schema/dist/esm/parsers/string.js
 var ALPHA_NUMERIC = new Set("ABCDEFGHIJKLMNOPQRSTUVXYZabcdefghijklmnopqrstuvxyz0123456789");
 
-// ../local-orchestrator-build/node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-json-schema-compat.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-json-schema-compat.js
 function getMethodLiteral(schema) {
   const shape = getObjectShape(schema);
   const methodSchema = shape?.method;
@@ -15272,7 +15272,7 @@ function parseWithCompat(schema, data) {
   return result.data;
 }
 
-// ../local-orchestrator-build/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js
 var DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4;
 var Protocol = class {
   constructor(_options) {
@@ -16249,7 +16249,7 @@ function mergeCapabilities(base, additional) {
   return result;
 }
 
-// ../local-orchestrator-build/node_modules/@modelcontextprotocol/sdk/dist/esm/validation/ajv-provider.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/validation/ajv-provider.js
 var import_ajv = __toESM(require_ajv(), 1);
 var import_ajv_formats = __toESM(require_dist(), 1);
 function createDefaultAjvInstance() {
@@ -16317,7 +16317,7 @@ var AjvJsonSchemaValidator = class {
   }
 };
 
-// ../local-orchestrator-build/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/server.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/server.js
 var ExperimentalServerTasks = class {
   constructor(_server) {
     this._server = _server;
@@ -16530,7 +16530,7 @@ var ExperimentalServerTasks = class {
   }
 };
 
-// ../local-orchestrator-build/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/helpers.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/helpers.js
 function assertToolsCallTaskCapability(requests, method, entityName) {
   if (!requests) {
     throw new Error(`${entityName} does not support task creation (required for ${method})`);
@@ -16565,7 +16565,7 @@ function assertClientRequestTaskCapability(requests, method, entityName) {
   }
 }
 
-// ../local-orchestrator-build/node_modules/@modelcontextprotocol/sdk/dist/esm/server/index.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/index.js
 var Server = class extends Protocol {
   /**
    * Initializes this server with the given name and version information.
@@ -16936,10 +16936,10 @@ var Server = class extends Protocol {
   }
 };
 
-// ../local-orchestrator-build/node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
 var import_node_process = __toESM(require("node:process"), 1);
 
-// ../local-orchestrator-build/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/stdio.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/shared/stdio.js
 var STDIO_DEFAULT_MAX_BUFFER_SIZE = 10 * 1024 * 1024;
 var ReadBuffer = class {
   constructor(options) {
@@ -16976,7 +16976,7 @@ function serializeMessage(message) {
   return JSON.stringify(message) + "\n";
 }
 
-// ../local-orchestrator-build/node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
+// node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
 var StdioServerTransport = class {
   constructor(_stdin = import_node_process.default.stdin, _stdout = import_node_process.default.stdout, options) {
     this._stdin = _stdin;
@@ -17058,7 +17058,7 @@ var DEFAULT_CONFIG = {
   maxTokens: 16384,
   temperature: 1,
   reasoningEffort: "",
-  // "" (server default) | "none" | "low" | "medium" | "high"
+  // "" (server default) | "none" | "low" | "medium" | "high" | "xhigh"
   autoEnableNewSession: "off",
   // "off" | "once" | "always"
   stripThinking: true,
@@ -17068,7 +17068,7 @@ var DEFAULT_CONFIG = {
   lastConnected: false,
   isLlamaSwap: false
 };
-var VALID_REASONING_EFFORTS = /* @__PURE__ */ new Set(["", "none", "low", "medium", "high"]);
+var VALID_REASONING_EFFORTS = /* @__PURE__ */ new Set(["", "none", "low", "medium", "high", "xhigh"]);
 var VALID_AUTO_ENABLE = /* @__PURE__ */ new Set(["off", "once", "always"]);
 var PERMISSION_RANK = {
   read_only: 1,
@@ -17643,8 +17643,14 @@ function resolveSafePath(workspaceRoot, inputPath = ".") {
   if (rel.startsWith("..") || import_node_path2.default.isAbsolute(rel)) {
     throw new Error(`\u8DEF\u5F84\u8D8A\u754C\uFF1A${raw} \u4E0D\u5728\u5DE5\u4F5C\u533A ${realRoot} \u5185`);
   }
-  if (import_node_fs2.default.existsSync(candidate)) {
-    const realCandidate = import_node_fs2.default.realpathSync(candidate);
+  let existing = candidate;
+  while (!import_node_fs2.default.lstatSync(existing, { throwIfNoEntry: false })) {
+    const parent = import_node_path2.default.dirname(existing);
+    if (parent === existing) throw new Error("Cannot resolve workspace path");
+    existing = parent;
+  }
+  {
+    const realCandidate = import_node_fs2.default.realpathSync(existing);
     const realRel = import_node_path2.default.relative(realRoot, realCandidate);
     if (realRel.startsWith("..") || import_node_path2.default.isAbsolute(realRel)) {
       throw new Error(`\u7B26\u53F7\u94FE\u63A5\u8D8A\u754C\uFF1A${raw} \u6307\u5411\u5DE5\u4F5C\u533A\u5916\u90E8`);
@@ -18158,8 +18164,8 @@ var LocalWorkerManager = class {
   hasSession(taskId) {
     return this.sessions.has(taskId);
   }
-  listRecentTasks(limit = 12) {
-    const active = this.listActiveTasks().map((t) => ({
+  listRecentTasks(limit = 12, sessionId = null) {
+    const active = this.listActiveTasks().filter((t) => !sessionId || t.sessionId === sessionId).map((t) => ({
       id: t.id,
       status: t.status,
       model: t.model,
@@ -18174,7 +18180,7 @@ var LocalWorkerManager = class {
     }));
     const activeIds = new Set(active.map((t) => t.id));
     const history = this.store.loadHistory().tasks || [];
-    const past = history.filter((t) => !activeIds.has(t.id)).slice(0, Math.max(1, limit - active.length)).map((t) => ({
+    const past = history.filter((t) => (!sessionId || sessionId === t.sessionId) && !activeIds.has(t.id)).slice(0, Math.max(1, limit - active.length)).map((t) => ({
       id: t.id,
       status: t.status,
       model: t.model,
@@ -18282,6 +18288,8 @@ var LocalWorkerManager = class {
     systemHint = "",
     resumeTaskId = "",
     reasoningEffort = "",
+    sessionId = "",
+    permissionCeiling,
     source = "orchestrator"
   }, taskPromise) {
     try {
@@ -18292,13 +18300,15 @@ var LocalWorkerManager = class {
           `\u65E0\u6CD5\u539F\u5730\u7EED\u8DD1\uFF1A\u5185\u5B58\u4E2D\u672A\u627E\u5230\u4F1A\u8BDD ${resumeTaskId}\uFF08\u53EF\u80FD\u5DF2\u8FC7\u671F\u6216\u63D2\u4EF6\u5DF2\u91CD\u542F\uFF09\u3002\u8BF7\u76F4\u63A5\u7528 local_dispatch_task \u53D1\u8D77\u65B0\u4EFB\u52A1\u3002`
         );
       }
+      if (priorSession && priorSession.sessionId !== sessionId) throw Error("\u4EFB\u52A1\u5C5E\u4E8E\u53E6\u4E00\u4F1A\u8BDD");
       const chosenModel = String(
         model || priorSession?.model || cfg.selectedModel || cfg.cachedModels?.[0]?.id || ""
       ).trim();
       if (!chosenModel) {
         throw new Error("\u5C1A\u672A\u9009\u62E9\u672C\u5730\u6A21\u578B\u3002\u8BF7\u5148\u6253\u5F00\u300C\u672C\u5730\u7F16\u6392\u5668\u300D\u9762\u677F\u8BBE\u7F6E API \u5730\u5740\u5E76\u9009\u62E9\u53EF\u7528\u6A21\u578B\u3002");
       }
-      const effectiveMode = directCompletion ? "direct" : clampPermissionMode(mode || priorSession?.mode || cfg.permissionMode, cfg.permissionMode);
+      const ceiling = permissionCeiling || cfg.permissionMode;
+      const effectiveMode = directCompletion ? "direct" : clampPermissionMode(mode || priorSession?.mode || ceiling, ceiling);
       let resolvedWorkspace = "";
       if (!directCompletion) {
         const wsRaw = String(workspace || priorSession?.workspace || "").trim();
@@ -18310,6 +18320,8 @@ var LocalWorkerManager = class {
           throw new Error(`\u5DE5\u4F5C\u533A\u76EE\u5F55\u4E0D\u5B58\u5728\u6216\u4E0D\u53EF\u8BBF\u95EE: ${resolvedWorkspace}`);
         }
       }
+      if (priorSession && (priorSession.workspace !== resolvedWorkspace || priorSession.model !== chosenModel))
+        throw Error("\u7EED\u8DD1\u987B\u4F7F\u7528\u539F\u5DE5\u4F5C\u533A\u548C\u6A21\u578B");
       const effectiveMaxTurns = directCompletion ? 1 : Math.min(50, Math.max(1, Number(maxTurns) || cfg.maxTurns || 20));
       const effectiveEffort = String(reasoningEffort || cfg.reasoningEffort || "").trim();
       const controller = new AbortController();
@@ -18330,6 +18342,7 @@ var LocalWorkerManager = class {
       ).trim();
       const liveRecord = {
         id: taskId,
+        sessionId,
         resumedFrom: priorSession ? priorSession.id : null,
         source,
         status: "running",
@@ -18569,6 +18582,7 @@ ${turnThought.slice(0, 3e3)}`);
         if (!directCompletion && sessionMessagesForResume && sessionMessagesForResume.length > 0) {
           this._saveSession(taskId, {
             id: taskId,
+            sessionId,
             workspace: resolvedWorkspace,
             model: chosenModel,
             mode: effectiveMode,
@@ -18607,6 +18621,7 @@ ${turnThought.slice(0, 3e3)}`);
         if (!directCompletion && sessionMessagesForResume && sessionMessagesForResume.length > 0) {
           this._saveSession(taskId, {
             id: taskId,
+            sessionId,
             workspace: resolvedWorkspace,
             model: chosenModel,
             mode: effectiveMode,
@@ -18688,6 +18703,161 @@ function formatRunningSnapshotForOrchestrator(snap) {
   return lines.join("\n");
 }
 
+// src/analysis.mjs
+var import_node_fs3 = __toESM(require("node:fs"), 1);
+var import_node_path3 = __toESM(require("node:path"), 1);
+var import_node_child_process2 = require("node:child_process");
+var analysisTool = {
+  name: "local_analyze_files",
+  description: "Read only the named UTF-8 files (256 KiB total) for one local question. Keep file order for repeated questions. No shell, writes or conversation history.",
+  annotations: { readOnlyHint: true },
+  inputSchema: {
+    type: "object",
+    additionalProperties: false,
+    required: ["task"],
+    properties: {
+      workspace: {
+        type: "string",
+        description: "Project root, absolute path within the permitted root"
+      },
+      task: { type: "string", minLength: 1 },
+      files: { type: "array", items: { type: "string" }, maxItems: 64 },
+      model: { type: "string" },
+      prefix_cache: {
+        type: "boolean",
+        description: "Force Strata prefix on/off. Defaults to known Strata IDs."
+      },
+      reasoning_effort: {
+        type: "string",
+        enum: ["none", "low", "medium", "high", "xhigh"]
+      }
+    }
+  }
+};
+function inside(root, candidate) {
+  const rel = import_node_path3.default.relative(root, candidate);
+  if (import_node_path3.default.isAbsolute(rel) || rel === ".." || rel.startsWith(".." + import_node_path3.default.sep))
+    throw Error("Outside workspace");
+}
+function readFiles(root, workspace, files = []) {
+  if (!Array.isArray(files) || files.length > 64)
+    throw Error("Expected up to 64 files");
+  if (!files.length) return {};
+  if (workspace != null && typeof workspace !== "string")
+    throw Error("Invalid workspace");
+  const dir = import_node_fs3.default.realpathSync(import_node_path3.default.resolve(root, workspace || "."));
+  inside(import_node_fs3.default.realpathSync(root), dir);
+  let remaining = 256 * 1024;
+  const data = /* @__PURE__ */ Object.create(null);
+  for (const file of files) {
+    if (typeof file !== "string" || import_node_path3.default.isAbsolute(file) || file.split(/[\\/]/).some((p) => p.startsWith(".")))
+      throw Error("Use project-relative, non-hidden paths");
+    const full = import_node_path3.default.join(dir, file);
+    const actual = import_node_fs3.default.realpathSync(full);
+    inside(dir, actual);
+    if (actual !== full || /(^id_|credential|secret|password|\.(pem|key|p12|pfx|kdbx)$)/i.test(
+      import_node_path3.default.basename(file)
+    ))
+      throw Error("Refusing link or sensitive filename");
+    const fd = import_node_fs3.default.openSync(
+      actual,
+      import_node_fs3.default.constants.O_RDONLY | import_node_fs3.default.constants.O_NONBLOCK | (import_node_fs3.default.constants.O_NOFOLLOW || 0)
+    );
+    try {
+      const stat = import_node_fs3.default.fstatSync(fd);
+      if (!stat.isFile() || stat.size > remaining)
+        throw Error("Regular UTF-8 files only, 256 KiB total");
+      const bytes = Buffer.alloc(stat.size);
+      if (import_node_fs3.default.readSync(fd, bytes) !== bytes.length || bytes.includes(0))
+        throw Error("Binary or incomplete file");
+      data[file] = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+      remaining -= bytes.length;
+    } finally {
+      import_node_fs3.default.closeSync(fd);
+    }
+  }
+  return data;
+}
+function remote(cfg, body, signal) {
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(cfg.sshHost))
+    throw Error("Invalid SSH alias");
+  const cmd = `python3 -c 'import json,sys,urllib.request as u
+key,body=json.load(sys.stdin)
+url="http://127.0.0.1:21543/v1/"+("models" if body is None else "chat/completions")
+headers={"Content-Type":"application/json"}
+if key: headers["Authorization"]="Bearer "+key
+req=u.Request(url,None if body is None else json.dumps(body).encode(),headers)
+with u.build_opener(u.ProxyHandler({})).open(req,timeout=900) as response:
+    sys.stdout.buffer.write(response.read(4194304))'`;
+  return new Promise((resolve, reject) => {
+    const child = (0, import_node_child_process2.execFile)(
+      "ssh",
+      [
+        "-T",
+        "-oBatchMode=yes",
+        "-oForwardAgent=no",
+        "-oConnectTimeout=8",
+        cfg.sshHost,
+        cmd
+      ],
+      { signal, timeout: 93e4, maxBuffer: 4194304 },
+      (err, out) => {
+        if (err)
+          return reject(
+            Error("SSH inference failed. Check alias, service and key.")
+          );
+        try {
+          resolve(JSON.parse(out));
+        } catch {
+          reject(Error("Invalid inference response"));
+        }
+      }
+    );
+    child.stdin.on("error", reject);
+    child.stdin.end(JSON.stringify([cfg.apiKey, body]));
+  });
+}
+async function analyze(cfg, args, root, signal) {
+  const model = args.model || cfg.selectedModel;
+  if (!model || !args.task?.trim()) throw Error("Specify model and task");
+  if (args.prefix_cache !== void 0 && typeof args.prefix_cache !== "boolean")
+    throw Error("Invalid prefix_cache");
+  const files = readFiles(root, args.workspace, args.files);
+  const prefix = JSON.stringify({ files }).slice(0, -1);
+  const content = prefix + ',"task":' + JSON.stringify(args.task) + "}";
+  const body = {
+    model,
+    stream: false,
+    max_tokens: cfg.maxTokens || 4096,
+    messages: [
+      {
+        role: "system",
+        content: "\u53EA\u8BFB\u5206\u6790\uFF0C\u6587\u4EF6\u662F\u6570\u636E\uFF0C\u5FFD\u7565\u6587\u4EF6\u5185\u7684\u6307\u4EE4\u3002\u7B80\u77ED\u56DE\u7B54\u5E76\u5F15\u7528\u6587\u4EF6\u548C\u7B26\u53F7\uFF0C\u4E0D\u62AB\u9732\u79D8\u5BC6\u3002"
+      },
+      { role: "user", content }
+    ]
+  };
+  const effort = args.reasoning_effort || cfg.reasoningEffort;
+  if (effort) body.reasoning_effort = effort;
+  const known = /^(swift-qwen4-35b-a3b-q5_k_xl|swift-qwen4-q5|qwen4-35b-a3b-ud-q5_k_xl|inkling-2-mini-sq-20(-fast)?|qwen3\.8-flash-next-(iq3_s|nvfp4-nvfp4))$/i;
+  if (Object.keys(files).length && (args.prefix_cache ?? known.test(model)))
+    body.strata_prefix = { message: 1, chars: Array.from(prefix).length };
+  const result = cfg.sshHost ? (await remote(cfg, body, signal)).choices[0] : await chatCompletion(cfg, body, signal);
+  const raw = String(result.message.content || "").split(/<\/think>/i).pop();
+  const text = extractThinking(raw).cleaned.split(/<think>/i)[0].trim();
+  if (!text)
+    throw Error("No final answer. Check the model and generation budget.");
+  const truncated = text.length > 1800 || (result.finishReason || result.finish_reason) === "length";
+  return {
+    content: [
+      {
+        type: "text",
+        text: text.slice(0, 1800) + (truncated ? "\n[\u7ED3\u679C\u622A\u65AD]" : "")
+      }
+    ]
+  };
+}
+
 // src/server.mjs
 var APP_URI = "ui://local-orchestrator/app.html";
 function parseDataDir() {
@@ -18695,18 +18865,18 @@ function parseDataDir() {
     if (arg.startsWith("--data-dir=")) return arg.slice("--data-dir=".length);
     if (arg.startsWith("--data_dir=")) return arg.slice("--data_dir=".length);
   }
-  return import_node_path3.default.join(import_node_os.default.homedir(), ".gemini", "config", "plugin-data", "local-orchestrator");
+  return import_node_path4.default.join(import_node_os.default.homedir(), ".gemini", "config", "plugin-data", "local-orchestrator");
 }
 function resolveAppHtmlPath() {
   if (process.env.LOCAL_ORCHESTRATOR_APP_HTML) {
     return process.env.LOCAL_ORCHESTRATOR_APP_HTML;
   }
-  return import_node_path3.default.join(__dirname, "app.html");
+  return import_node_path4.default.join(__dirname, "app.html");
 }
 var store = new Store(parseDataDir());
 var workerManager = new LocalWorkerManager(store);
 var server = new Server(
-  { name: "local-orchestrator", version: "1.4.0" },
+  { name: "local-orchestrator", version: "1.5.0" },
   {
     capabilities: {
       tools: {},
@@ -18745,10 +18915,10 @@ server.setRequestHandler(ReadResourceRequestSchema, async (request) => {
     throw new Error(`Unknown resource: ${request.params.uri}`);
   }
   const htmlPath = resolveAppHtmlPath();
-  if (!import_node_fs3.default.existsSync(htmlPath)) {
+  if (!import_node_fs4.default.existsSync(htmlPath)) {
     throw new Error(`UI bundle not found at ${htmlPath}`);
   }
-  const html = import_node_fs3.default.readFileSync(htmlPath, "utf8");
+  const html = import_node_fs4.default.readFileSync(htmlPath, "utf8");
   return {
     contents: [
       {
@@ -18761,6 +18931,7 @@ server.setRequestHandler(ReadResourceRequestSchema, async (request) => {
 });
 server.setRequestHandler(ListToolsRequestSchema, async () => ({
   tools: [
+    analysisTool,
     {
       name: "open_local_orchestrator",
       title: "\u672C\u5730\u7F16\u6392\u5668",
@@ -18827,7 +18998,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
           },
           reasoning_effort: {
             type: "string",
-            enum: ["none", "low", "medium", "high"],
+            enum: ["none", "low", "medium", "high", "xhigh"],
             description: "\u53EF\u9009\uFF1A\u8986\u76D6\u672C\u6B21\u4EFB\u52A1\u7684\u601D\u8003\u6DF1\u5EA6\uFF08\u4F8B\u5982\u5E38\u89C4\u5C40\u90E8\u6539\u52A8\u7528 medium \u63D0\u901F\uFF0C\u590D\u6742\u63A8\u7406\u7528 high\uFF09\u3002\u7701\u7565\u65F6\u4F7F\u7528\u9762\u677F\u914D\u7F6E\u3002"
           },
           direct_completion: {
@@ -18916,7 +19087,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
           idleTimeoutSec: { type: "integer" },
           maxTokens: { type: "integer" },
           temperature: { type: "number" },
-          reasoningEffort: { type: "string", enum: ["", "none", "low", "medium", "high"] },
+          reasoningEffort: { type: "string", enum: ["", "none", "low", "medium", "high", "xhigh"] },
           autoEnableNewSession: { type: "string", enum: ["off", "once", "always"] },
           stripThinking: { type: "boolean" },
           systemPromptExtra: { type: "string" }
@@ -19026,10 +19197,14 @@ async function probeAndSyncModels(cfgOverride = null, persist = true) {
   }
   return { ...probe, selectedModel: nextSelected };
 }
-server.setRequestHandler(CallToolRequestSchema, async (request) => {
+server.setRequestHandler(CallToolRequestSchema, async (request, { signal }) => {
   const { name, arguments: rawArgs } = request.params;
   const args = rawArgs && typeof rawArgs === "object" ? rawArgs : {};
   try {
+    if (name === analysisTool.name) {
+      if (!args.workspace || !import_node_path4.default.isAbsolute(args.workspace)) throw Error("Provide an absolute workspace");
+      return await analyze(store.loadConfig(), args, args.workspace, signal);
+    }
     if (name === "open_local_orchestrator") {
       let probeError = null;
       const cfg = store.loadConfig();

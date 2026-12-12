@@ -104,9 +104,15 @@ function resolveSafePath(workspaceRoot, inputPath = ".") {
   if (rel.startsWith("..") || path.isAbsolute(rel)) {
     throw new Error(`路径越界：${raw} 不在工作区 ${realRoot} 内`);
   }
-  // If path exists, also guard against symlinks escaping workspace
-  if (fs.existsSync(candidate)) {
-    const realCandidate = fs.realpathSync(candidate);
+  // Validate existing ancestors too when creating a file in a new subdirectory.
+  let existing = candidate;
+  while (!fs.lstatSync(existing, { throwIfNoEntry: false })) {
+    const parent = path.dirname(existing);
+    if (parent === existing) throw new Error("Cannot resolve workspace path");
+    existing = parent;
+  }
+  {
+    const realCandidate = fs.realpathSync(existing);
     const realRel = path.relative(realRoot, realCandidate);
     if (realRel.startsWith("..") || path.isAbsolute(realRel)) {
       throw new Error(`符号链接越界：${raw} 指向工作区外部`);
@@ -670,8 +676,8 @@ export class LocalWorkerManager {
     return this.sessions.has(taskId);
   }
 
-  listRecentTasks(limit = 12) {
-    const active = this.listActiveTasks().map((t) => ({
+  listRecentTasks(limit = 12, sessionId = null) {
+    const active = this.listActiveTasks().filter(t => !sessionId || t.sessionId === sessionId).map((t) => ({
       id: t.id,
       status: t.status,
       model: t.model,
@@ -687,7 +693,7 @@ export class LocalWorkerManager {
     const activeIds = new Set(active.map((t) => t.id));
     const history = this.store.loadHistory().tasks || [];
     const past = history
-      .filter((t) => !activeIds.has(t.id))
+      .filter((t) => (!sessionId || sessionId === t.sessionId) && !activeIds.has(t.id))
       .slice(0, Math.max(1, limit - active.length))
       .map((t) => ({
         id: t.id,
@@ -806,6 +812,8 @@ export class LocalWorkerManager {
     systemHint = "",
     resumeTaskId = "",
     reasoningEffort = "",
+    sessionId = "",
+    permissionCeiling,
     source = "orchestrator",
   }, taskPromise) {
     try {
@@ -817,6 +825,7 @@ export class LocalWorkerManager {
         );
       }
 
+      if (priorSession && priorSession.sessionId !== sessionId) throw Error("任务属于另一会话");
       const chosenModel = String(
         model || priorSession?.model || cfg.selectedModel || cfg.cachedModels?.[0]?.id || ""
       ).trim();
@@ -824,9 +833,10 @@ export class LocalWorkerManager {
         throw new Error("尚未选择本地模型。请先打开「本地编排器」面板设置 API 地址并选择可用模型。");
       }
 
+      const ceiling = permissionCeiling || cfg.permissionMode;
       const effectiveMode = directCompletion
         ? "direct"
-        : clampPermissionMode(mode || priorSession?.mode || cfg.permissionMode, cfg.permissionMode);
+        : clampPermissionMode(mode || priorSession?.mode || ceiling, ceiling);
 
       let resolvedWorkspace = "";
       if (!directCompletion) {
@@ -840,6 +850,8 @@ export class LocalWorkerManager {
         }
       }
 
+      if (priorSession && (priorSession.workspace !== resolvedWorkspace || priorSession.model !== chosenModel))
+        throw Error("续跑须使用原工作区和模型");
       const effectiveMaxTurns = directCompletion
         ? 1
         : Math.min(50, Math.max(1, Number(maxTurns) || cfg.maxTurns || 20));
@@ -866,6 +878,7 @@ export class LocalWorkerManager {
 
       const liveRecord = {
         id: taskId,
+        sessionId,
         resumedFrom: priorSession ? priorSession.id : null,
         source,
         status: "running",
@@ -1154,6 +1167,7 @@ export class LocalWorkerManager {
       if (!directCompletion && sessionMessagesForResume && sessionMessagesForResume.length > 0) {
         this._saveSession(taskId, {
           id: taskId,
+          sessionId,
           workspace: resolvedWorkspace,
           model: chosenModel,
           mode: effectiveMode,
@@ -1196,6 +1210,7 @@ export class LocalWorkerManager {
       if (!directCompletion && sessionMessagesForResume && sessionMessagesForResume.length > 0) {
         this._saveSession(taskId, {
           id: taskId,
+          sessionId,
           workspace: resolvedWorkspace,
           model: chosenModel,
           mode: effectiveMode,

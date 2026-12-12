@@ -1,0 +1,9 @@
+{
+  "name": "sanker-local",
+  "plugins": [{
+    "name": "local-proxy",
+    "source": {"source":"local","path":"./codex"},
+    "policy": {"installation":"AVAILABLE","authentication":"ON_INSTALL"},
+    "category": "Developer Tools"
+  }]
+}

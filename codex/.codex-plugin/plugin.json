@@ -1,0 +1,8 @@
+{
+  "name": "local-proxy",
+  "version": "1.5.0",
+  "description": "Read-only analysis via a local OpenAI-compatible model and optional Strata shared prefixes.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {"displayName":"Local Proxy","shortDescription":"向本地模型派发只读文件分析任务"}
+}

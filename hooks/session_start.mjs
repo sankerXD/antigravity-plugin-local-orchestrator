@@ -58,6 +58,7 @@ function main() {
     `请在本会话中担任 Orchestrator（主控编排器），将适合下放的重上下文子任务优先派发给本地大模型执行，最大程度节省云端 Token：`,
     `- 本地模型：\`${modelId}\``,
     `- 权限级别：\`${permMode}\`（${permDesc}）`,
+    "已知文件的只读分析可用 local_analyze_files（workspace、files、task），重复提问保持文件顺序。勿发送敏感信息。",
     `- 派发工具：调用 \`local_dispatch_task\`（传入清晰自包含的 \`task\` 与当前工作区绝对路径 \`workspace\`，可选 \`context_files\` / \`mode\` / \`max_turns\` / \`reasoning_effort\` / \`resume_task_id\` / \`direct_completion\`）。`,
     `- 编排原则：大范围读代码/搜索调研、批量改代码/写样板/补测试/写文档、或运行排查命令等重上下文子任务，优先按单模块粒度（约 400–600 行）拆分交给本地模型执行；`,
     `  1) 若大任务超过 140 秒返回 STILL RUNNING 与 task_id，说明本地模型仍在后台流式运行，直接调用 \`local_wait_task({ task_id })\` 接力等待最终汇报；`,

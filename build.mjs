@@ -35,10 +35,47 @@ const tmpl = fs.readFileSync(path.join(root, "src/app.html.tmpl"), "utf8");
 
 const finalHtml = tmpl
   .replace("/*__INLINE_CSS__*/", () => css)
-  .replace("/*__INLINE_JS__*/", () => bundledJs.replace(/<\/script>/gi, "<\\/script>"));
+  .replace("/*__INLINE_JS__*/", () =>
+    bundledJs.replace(/<\/script>/gi, "<\\/script>"),
+  );
 
 fs.writeFileSync(path.join(outDir, "app.html"), finalHtml, "utf8");
 
 const serverSize = fs.statSync(path.join(outDir, "server.cjs")).size;
 const htmlSize = fs.statSync(path.join(outDir, "app.html")).size;
-console.log(`Built server.cjs (${Math.round(serverSize / 1024)} KB) and app.html (${Math.round(htmlSize / 1024)} KB) -> ${outDir}`);
+console.log(
+  `Built server.cjs (${Math.round(serverSize / 1024)} KB) and app.html (${Math.round(htmlSize / 1024)} KB) -> ${outDir}`,
+);
+
+// Publish these entry points from the same sources. DSH checks in the generated adapter.
+const { version } = JSON.parse(
+  fs.readFileSync(path.join(root, "package.json")),
+);
+const manifest = JSON.parse(
+  fs.readFileSync(path.join(root, "codex/.codex-plugin/plugin.json")),
+);
+const launcher = fs.readFileSync(path.join(root, "codex/.mcp.json"), "utf8");
+if (
+  manifest.version !== version ||
+  !launcher.includes("/" + version + "/server.cjs")
+)
+  throw Error(
+    "Update Codex manifest and .mcp.json cache path for this release",
+  );
+for (const name of ["codex", "dsh"]) {
+  await esbuild.build({
+    entryPoints: [path.join(root, "src", name + ".mjs")],
+    outfile:
+      name === "codex"
+        ? path.join(root, "codex/server.cjs")
+        : path.join(outDir, "dsh.cjs"),
+    platform: "node",
+    target: "node20",
+    format: "cjs",
+    bundle: true,
+    minify: true,
+    banner: {
+      js: "// Generated from sankerXD/antigravity-plugin-local-orchestrator via npm run build. MIT.",
+    },
+  });
+}

@@ -11,7 +11,7 @@ export const DEFAULT_CONFIG = {
   idleTimeoutSec: 90,
   maxTokens: 16384,
   temperature: 1,
-  reasoningEffort: "", // "" (server default) | "none" | "low" | "medium" | "high"
+  reasoningEffort: "", // "" (server default) | "none" | "low" | "medium" | "high" | "xhigh"
   autoEnableNewSession: "off", // "off" | "once" | "always"
   stripThinking: true,
   systemPromptExtra: "",
@@ -21,7 +21,7 @@ export const DEFAULT_CONFIG = {
   isLlamaSwap: false,
 };
 
-const VALID_REASONING_EFFORTS = new Set(["", "none", "low", "medium", "high"]);
+const VALID_REASONING_EFFORTS = new Set(["", "none", "low", "medium", "high", "xhigh"]);
 const VALID_AUTO_ENABLE = new Set(["off", "once", "always"]);
 
 export const PERMISSION_RANK = {

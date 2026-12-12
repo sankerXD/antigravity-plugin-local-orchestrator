@@ -17,6 +17,8 @@ import {
   formatRunningSnapshotForOrchestrator,
 } from "./agent.mjs";
 
+import { analyze, analysisTool } from "./analysis.mjs";
+
 const APP_URI = "ui://local-orchestrator/app.html";
 
 function parseDataDir() {
@@ -38,7 +40,7 @@ const store = new Store(parseDataDir());
 const workerManager = new LocalWorkerManager(store);
 
 const server = new Server(
-  { name: "local-orchestrator", version: "1.4.0" },
+  { name: "local-orchestrator", version: "1.5.0" },
   {
     capabilities: {
       tools: {},
@@ -97,6 +99,7 @@ server.setRequestHandler(ReadResourceRequestSchema, async (request) => {
 
 server.setRequestHandler(ListToolsRequestSchema, async () => ({
   tools: [
+    analysisTool,
     {
       name: "open_local_orchestrator",
       title: "本地编排器",
@@ -169,7 +172,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
           },
           reasoning_effort: {
             type: "string",
-            enum: ["none", "low", "medium", "high"],
+            enum: ["none", "low", "medium", "high", "xhigh"],
             description:
               "可选：覆盖本次任务的思考深度（例如常规局部改动用 medium 提速，复杂推理用 high）。省略时使用面板配置。",
           },
@@ -263,7 +266,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
           idleTimeoutSec: { type: "integer" },
           maxTokens: { type: "integer" },
           temperature: { type: "number" },
-          reasoningEffort: { type: "string", enum: ["", "none", "low", "medium", "high"] },
+          reasoningEffort: { type: "string", enum: ["", "none", "low", "medium", "high", "xhigh"] },
           autoEnableNewSession: { type: "string", enum: ["off", "once", "always"] },
           stripThinking: { type: "boolean" },
           systemPromptExtra: { type: "string" },
@@ -379,11 +382,15 @@ async function probeAndSyncModels(cfgOverride = null, persist = true) {
   return { ...probe, selectedModel: nextSelected };
 }
 
-server.setRequestHandler(CallToolRequestSchema, async (request) => {
+server.setRequestHandler(CallToolRequestSchema, async (request, {signal}) => {
   const { name, arguments: rawArgs } = request.params;
   const args = rawArgs && typeof rawArgs === "object" ? rawArgs : {};
 
   try {
+    if (name === analysisTool.name) {
+      if (!args.workspace || !path.isAbsolute(args.workspace)) throw Error("Provide an absolute workspace");
+      return await analyze(store.loadConfig(),args,args.workspace,signal);
+    }
     if (name === "open_local_orchestrator") {
       // Quick non-blocking refresh attempt (short timeout, never fails panel open)
       let probeError = null;

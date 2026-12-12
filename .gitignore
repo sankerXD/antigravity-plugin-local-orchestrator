@@ -4,3 +4,6 @@ node_modules/
 config.json
 history.json
 plugin_data/
+
+# DSH copies this build artifact into its own release
+dist/dsh.cjs
