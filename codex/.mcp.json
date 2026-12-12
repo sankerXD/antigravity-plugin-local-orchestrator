@@ -4,7 +4,7 @@
       "command": "node",
       "args": [
         "-e",
-        "const path=require('node:path');const home=process.env.CODEX_HOME||path.join(require('node:os').homedir(),'.codex');require(path.resolve(home,'plugins/cache/sanker-local/local-proxy/1.5.0/server.cjs'))"
+        "const path=require('node:path');const home=process.env.CODEX_HOME||path.join(require('node:os').homedir(),'.codex');require(path.resolve(home,'plugins/cache/sanker-local/local-proxy/1.5.1/server.cjs'))"
       ],
       "env_vars": ["CODEX_HOME"],
       "tool_timeout_sec": 960

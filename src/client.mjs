@@ -1,3 +1,4 @@
+import { modelFetch } from "./transport.mjs";
 export function normalizeEndpoints(rawUrl) {
   let clean = String(rawUrl || "").trim().replace(/\/+$/, "");
   if (!clean) {
@@ -50,7 +51,7 @@ async function fetchWithTimeout(url, options, timeoutMs, externalSignal) {
   }
 
   try {
-    return await fetch(url, { ...options, signal: controller.signal });
+    return await modelFetch(url, { ...options, signal: controller.signal });
   } finally {
     clearTimeout(timer);
     if (externalSignal) {
@@ -216,7 +217,7 @@ export async function chatCompletion(cfg, payload, externalSignal, onProgress = 
   armIdleTimer(connectTimeoutMs, `等待模型首字响应超时（>${Math.round(connectTimeoutMs / 1000)}s）`);
 
   try {
-    const resp = await fetch(`${apiBase}/chat/completions`, {
+    const resp = await modelFetch(`${apiBase}/chat/completions`, {
       method: "POST",
       headers: buildHeaders(cfg.apiKey, useStream ? { Accept: "text/event-stream, application/json" } : {}),
       body: JSON.stringify(reqPayload),

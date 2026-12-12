@@ -6,7 +6,7 @@ export { fetchModels, warmupModel, unloadLlamaSwap } from "./client.mjs";
 export function connectDSH(store) {
   const [local, host] = InMemoryTransport.createLinkedPair();
   const server = core(store, true);
-  const client = new Client({ name: "dsh-local-proxy", version: "1.2.0" });
+  const client = new Client({ name: "dsh-local-proxy", version: "1.2.1" });
   const ready = server.connect(host).then(() => client.connect(local));
   ready.catch(() => {}); // surface initialization errors on first tool call
   async function call(name, args, signal) {

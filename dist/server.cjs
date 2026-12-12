@@ -7255,9 +7255,9 @@ var require_dist = __commonJS({
 });
 
 // src/server.mjs
-var import_node_fs4 = __toESM(require("node:fs"), 1);
-var import_node_path4 = __toESM(require("node:path"), 1);
-var import_node_os = __toESM(require("node:os"), 1);
+var import_node_fs5 = __toESM(require("node:fs"), 1);
+var import_node_path5 = __toESM(require("node:path"), 1);
+var import_node_os2 = __toESM(require("node:os"), 1);
 
 // node_modules/zod/v4/core/util.js
 var util_exports = {};
@@ -15301,8 +15301,8 @@ var Protocol = class {
     this._taskStore = _options?.taskStore;
     this._taskMessageQueue = _options?.taskMessageQueue;
     if (this._taskStore) {
-      this.setRequestHandler(GetTaskRequestSchema, async (request, extra) => {
-        const task = await this._taskStore.getTask(request.params.taskId, extra.sessionId);
+      this.setRequestHandler(GetTaskRequestSchema, async (request2, extra) => {
+        const task = await this._taskStore.getTask(request2.params.taskId, extra.sessionId);
         if (!task) {
           throw new McpError(ErrorCode.InvalidParams, "Failed to retrieve task: Task not found");
         }
@@ -15310,9 +15310,9 @@ var Protocol = class {
           ...task
         };
       });
-      this.setRequestHandler(GetTaskPayloadRequestSchema, async (request, extra) => {
+      this.setRequestHandler(GetTaskPayloadRequestSchema, async (request2, extra) => {
         const handleTaskResult = async () => {
-          const taskId = request.params.taskId;
+          const taskId = request2.params.taskId;
           if (!await this._taskStore.getTask(taskId, extra.sessionId)) {
             throw new McpError(ErrorCode.InvalidParams, `Task not found: ${taskId}`);
           }
@@ -15366,9 +15366,9 @@ var Protocol = class {
         };
         return await handleTaskResult();
       });
-      this.setRequestHandler(ListTasksRequestSchema, async (request, extra) => {
+      this.setRequestHandler(ListTasksRequestSchema, async (request2, extra) => {
         try {
-          const { tasks, nextCursor } = await this._taskStore.listTasks(request.params?.cursor, extra.sessionId);
+          const { tasks, nextCursor } = await this._taskStore.listTasks(request2.params?.cursor, extra.sessionId);
           return {
             tasks,
             nextCursor,
@@ -15378,20 +15378,20 @@ var Protocol = class {
           throw new McpError(ErrorCode.InvalidParams, `Failed to list tasks: ${error2 instanceof Error ? error2.message : String(error2)}`);
         }
       });
-      this.setRequestHandler(CancelTaskRequestSchema, async (request, extra) => {
+      this.setRequestHandler(CancelTaskRequestSchema, async (request2, extra) => {
         try {
-          const task = await this._taskStore.getTask(request.params.taskId, extra.sessionId);
+          const task = await this._taskStore.getTask(request2.params.taskId, extra.sessionId);
           if (!task) {
-            throw new McpError(ErrorCode.InvalidParams, `Task not found: ${request.params.taskId}`);
+            throw new McpError(ErrorCode.InvalidParams, `Task not found: ${request2.params.taskId}`);
           }
           if (isTerminal(task.status)) {
             throw new McpError(ErrorCode.InvalidParams, `Cannot cancel task in terminal status: ${task.status}`);
           }
-          await this._taskStore.updateTaskStatus(request.params.taskId, "cancelled", "Client cancelled task execution.", extra.sessionId);
-          this._clearTaskQueue(request.params.taskId, extra.sessionId);
-          const cancelledTask = await this._taskStore.getTask(request.params.taskId, extra.sessionId);
+          await this._taskStore.updateTaskStatus(request2.params.taskId, "cancelled", "Client cancelled task execution.", extra.sessionId);
+          this._clearTaskQueue(request2.params.taskId, extra.sessionId);
+          const cancelledTask = await this._taskStore.getTask(request2.params.taskId, extra.sessionId);
           if (!cancelledTask) {
-            throw new McpError(ErrorCode.InvalidParams, `Task not found after cancellation: ${request.params.taskId}`);
+            throw new McpError(ErrorCode.InvalidParams, `Task not found after cancellation: ${request2.params.taskId}`);
           }
           return {
             _meta: {},
@@ -15512,10 +15512,10 @@ var Protocol = class {
     }
     Promise.resolve().then(() => handler(notification)).catch((error2) => this._onerror(new Error(`Uncaught error in notification handler: ${error2}`)));
   }
-  _onrequest(request, extra) {
-    const handler = this._requestHandlers.get(request.method) ?? this.fallbackRequestHandler;
+  _onrequest(request2, extra) {
+    const handler = this._requestHandlers.get(request2.method) ?? this.fallbackRequestHandler;
     const capturedTransport = this._transport;
-    const relatedTaskId = request.params?._meta?.[RELATED_TASK_META_KEY]?.taskId;
+    const relatedTaskId = request2.params?._meta?.[RELATED_TASK_META_KEY]?.taskId;
     const sessionId = capturedTransport?.sessionId;
     const store2 = this._taskStore;
     let relatedTaskFound = true;
@@ -15532,7 +15532,7 @@ var Protocol = class {
     if (handler === void 0) {
       const errorResponse = {
         jsonrpc: "2.0",
-        id: request.id,
+        id: request2.id,
         error: {
           code: ErrorCode.MethodNotFound,
           message: "Method not found"
@@ -15553,17 +15553,17 @@ var Protocol = class {
       return;
     }
     const abortController = new AbortController();
-    this._requestHandlerAbortControllers.set(request.id, abortController);
-    const taskCreationParams = isTaskAugmentedRequestParams(request.params) ? request.params.task : void 0;
-    const taskStore = this._taskStore ? this.requestTaskStore(request, capturedTransport?.sessionId) : void 0;
+    this._requestHandlerAbortControllers.set(request2.id, abortController);
+    const taskCreationParams = isTaskAugmentedRequestParams(request2.params) ? request2.params.task : void 0;
+    const taskStore = this._taskStore ? this.requestTaskStore(request2, capturedTransport?.sessionId) : void 0;
     const fullExtra = {
       signal: abortController.signal,
       sessionId: capturedTransport?.sessionId,
-      _meta: request.params?._meta,
+      _meta: request2.params?._meta,
       sendNotification: async (notification) => {
         if (abortController.signal.aborted)
           return;
-        const notificationOptions = { relatedRequestId: request.id };
+        const notificationOptions = { relatedRequestId: request2.id };
         if (relatedTaskId) {
           notificationOptions.relatedTask = { taskId: relatedTaskId };
         }
@@ -15573,7 +15573,7 @@ var Protocol = class {
         if (abortController.signal.aborted) {
           throw new McpError(ErrorCode.ConnectionClosed, "Request was cancelled");
         }
-        const requestOptions = { ...options, relatedRequestId: request.id };
+        const requestOptions = { ...options, relatedRequestId: request2.id };
         if (relatedTaskId && !requestOptions.relatedTask) {
           requestOptions.relatedTask = { taskId: relatedTaskId };
         }
@@ -15584,7 +15584,7 @@ var Protocol = class {
         return await this.request(r, resultSchema, requestOptions);
       },
       authInfo: extra?.authInfo,
-      requestId: request.id,
+      requestId: request2.id,
       requestInfo: extra?.requestInfo,
       taskId: relatedTaskId,
       taskStore,
@@ -15597,16 +15597,16 @@ var Protocol = class {
         throw new McpError(ErrorCode.ConnectionClosed, "Request was cancelled");
       }
       if (taskCreationParams) {
-        this.assertTaskHandlerCapability(request.method);
+        this.assertTaskHandlerCapability(request2.method);
       }
-    }).then(() => handler(request, fullExtra)).then(async (result) => {
+    }).then(() => handler(request2, fullExtra)).then(async (result) => {
       if (abortController.signal.aborted) {
         return;
       }
       const response = {
         result,
         jsonrpc: "2.0",
-        id: request.id
+        id: request2.id
       };
       if (relatedTaskId && this._taskMessageQueue) {
         await this._enqueueTaskMessage(relatedTaskId, {
@@ -15623,7 +15623,7 @@ var Protocol = class {
       }
       const errorResponse = {
         jsonrpc: "2.0",
-        id: request.id,
+        id: request2.id,
         error: {
           code: Number.isSafeInteger(error2["code"]) ? error2["code"] : ErrorCode.InternalError,
           message: error2.message ?? "Internal error",
@@ -15640,8 +15640,8 @@ var Protocol = class {
         await capturedTransport?.send(errorResponse);
       }
     }).catch((error2) => this._onerror(new Error(`Failed to send response: ${error2}`))).finally(() => {
-      if (this._requestHandlerAbortControllers.get(request.id) === abortController) {
-        this._requestHandlerAbortControllers.delete(request.id);
+      if (this._requestHandlerAbortControllers.get(request2.id) === abortController) {
+        this._requestHandlerAbortControllers.delete(request2.id);
       }
     });
   }
@@ -15745,11 +15745,11 @@ var Protocol = class {
    *
    * @experimental Use `client.experimental.tasks.requestStream()` to access this method.
    */
-  async *requestStream(request, resultSchema, options) {
+  async *requestStream(request2, resultSchema, options) {
     const { task } = options ?? {};
     if (!task) {
       try {
-        const result = await this.request(request, resultSchema, options);
+        const result = await this.request(request2, resultSchema, options);
         yield { type: "result", result };
       } catch (error2) {
         yield {
@@ -15761,7 +15761,7 @@ var Protocol = class {
     }
     let taskId;
     try {
-      const createResult = await this.request(request, CreateTaskResultSchema, options);
+      const createResult = await this.request(request2, CreateTaskResultSchema, options);
       if (createResult.task) {
         taskId = createResult.task.taskId;
         yield { type: "taskCreated", task: createResult.task };
@@ -15809,7 +15809,7 @@ var Protocol = class {
    *
    * Do not use this method to emit notifications! Use notification() instead.
    */
-  request(request, resultSchema, options) {
+  request(request2, resultSchema, options) {
     const { relatedRequestId, resumptionToken, onresumptiontoken, task, relatedTask } = options ?? {};
     return new Promise((resolve, reject) => {
       const earlyReject = (error2) => {
@@ -15821,9 +15821,9 @@ var Protocol = class {
       }
       if (this._options?.enforceStrictCapabilities === true) {
         try {
-          this.assertCapabilityForMethod(request.method);
+          this.assertCapabilityForMethod(request2.method);
           if (task) {
-            this.assertTaskCapability(request.method);
+            this.assertTaskCapability(request2.method);
           }
         } catch (e) {
           earlyReject(e);
@@ -15833,16 +15833,16 @@ var Protocol = class {
       options?.signal?.throwIfAborted();
       const messageId = this._requestMessageId++;
       const jsonrpcRequest = {
-        ...request,
+        ...request2,
         jsonrpc: "2.0",
         id: messageId
       };
       if (options?.onprogress) {
         this._progressHandlers.set(messageId, options.onprogress);
         jsonrpcRequest.params = {
-          ...request.params,
+          ...request2.params,
           _meta: {
-            ...request.params?._meta || {},
+            ...request2.params?._meta || {},
             progressToken: messageId
           }
         };
@@ -16046,8 +16046,8 @@ var Protocol = class {
   setRequestHandler(requestSchema, handler) {
     const method = getMethodLiteral(requestSchema);
     this.assertRequestHandlerCapability(method);
-    this._requestHandlers.set(method, (request, extra) => {
-      const parsed = parseWithCompat(requestSchema, request);
+    this._requestHandlers.set(method, (request2, extra) => {
+      const parsed = parseWithCompat(requestSchema, request2);
       return Promise.resolve(handler(parsed, extra));
     });
   }
@@ -16163,19 +16163,19 @@ var Protocol = class {
       }, { once: true });
     });
   }
-  requestTaskStore(request, sessionId) {
+  requestTaskStore(request2, sessionId) {
     const taskStore = this._taskStore;
     if (!taskStore) {
       throw new Error("No task store configured");
     }
     return {
       createTask: async (taskParams) => {
-        if (!request) {
+        if (!request2) {
           throw new Error("No request provided");
         }
-        return await taskStore.createTask(taskParams, request.id, {
-          method: request.method,
-          params: request.params
+        return await taskStore.createTask(taskParams, request2.id, {
+          method: request2.method,
+          params: request2.params
         }, sessionId);
       },
       getTask: async (taskId) => {
@@ -16336,8 +16336,8 @@ var ExperimentalServerTasks = class {
    *
    * @experimental
    */
-  requestStream(request, resultSchema, options) {
-    return this._server.requestStream(request, resultSchema, options);
+  requestStream(request2, resultSchema, options) {
+    return this._server.requestStream(request2, resultSchema, options);
   }
   /**
    * Sends a sampling request and returns an AsyncGenerator that yields response messages.
@@ -16582,12 +16582,12 @@ var Server = class extends Protocol {
     this._capabilities = options?.capabilities ?? {};
     this._instructions = options?.instructions;
     this._jsonSchemaValidator = options?.jsonSchemaValidator ?? new AjvJsonSchemaValidator();
-    this.setRequestHandler(InitializeRequestSchema, (request) => this._oninitialize(request));
+    this.setRequestHandler(InitializeRequestSchema, (request2) => this._oninitialize(request2));
     this.setNotificationHandler(InitializedNotificationSchema, () => this.oninitialized?.());
     if (this._capabilities.logging) {
-      this.setRequestHandler(SetLevelRequestSchema, async (request, extra) => {
+      this.setRequestHandler(SetLevelRequestSchema, async (request2, extra) => {
         const transportSessionId = extra.sessionId || extra.requestInfo?.headers["mcp-session-id"] || void 0;
-        const { level } = request.params;
+        const { level } = request2.params;
         const parseResult = LoggingLevelSchema.safeParse(level);
         if (parseResult.success) {
           this._loggingLevels.set(transportSessionId, parseResult.data);
@@ -16637,14 +16637,14 @@ var Server = class extends Protocol {
     }
     const method = methodValue;
     if (method === "tools/call") {
-      const wrappedHandler = async (request, extra) => {
-        const validatedRequest = safeParse2(CallToolRequestSchema, request);
+      const wrappedHandler = async (request2, extra) => {
+        const validatedRequest = safeParse2(CallToolRequestSchema, request2);
         if (!validatedRequest.success) {
           const errorMessage = validatedRequest.error instanceof Error ? validatedRequest.error.message : String(validatedRequest.error);
           throw new McpError(ErrorCode.InvalidParams, `Invalid tools/call request: ${errorMessage}`);
         }
         const { params } = validatedRequest.data;
-        const result = await Promise.resolve(handler(request, extra));
+        const result = await Promise.resolve(handler(request2, extra));
         if (params.task) {
           const taskValidationResult = safeParse2(CreateTaskResultSchema, result);
           if (!taskValidationResult.success) {
@@ -16775,10 +16775,10 @@ var Server = class extends Protocol {
     }
     assertToolsCallTaskCapability(this._capabilities.tasks?.requests, method, "Server");
   }
-  async _oninitialize(request) {
-    const requestedVersion = request.params.protocolVersion;
-    this._clientCapabilities = request.params.capabilities;
-    this._clientVersion = request.params.clientInfo;
+  async _oninitialize(request2) {
+    const requestedVersion = request2.params.protocolVersion;
+    this._clientCapabilities = request2.params.capabilities;
+    this._clientVersion = request2.params.clientInfo;
     const protocolVersion = SUPPORTED_PROTOCOL_VERSIONS.includes(requestedVersion) ? requestedVersion : LATEST_PROTOCOL_VERSION;
     return {
       protocolVersion,
@@ -17196,6 +17196,52 @@ var Store = class {
   }
 };
 
+// src/transport.mjs
+var import_node_fs2 = require("node:fs");
+var import_node_os = require("node:os");
+var import_node_path2 = require("node:path");
+var import_node_https = require("node:https");
+var import_node_stream = require("node:stream");
+async function modelFetch(url, options) {
+  const u = new URL(url);
+  const port = u.port || (u.protocol === "https:" ? "443" : "80");
+  if (!/^[a-z0-9.-]+$/i.test(u.hostname)) return fetch(url, options);
+  const file = (0, import_node_path2.join)((0, import_node_os.homedir)(), ".config", "local-orchestrator", "certs", u.hostname + "-" + port + ".pem");
+  let ca;
+  try {
+    ca = (0, import_node_fs2.readFileSync)(file);
+  } catch (err) {
+    if (err.code === "ENOENT") return fetch(url, options);
+    throw err;
+  }
+  if (u.protocol !== "https:") throw Error("HTTPS required for this model endpoint");
+  return new Promise((resolve, reject) => {
+    const req = (0, import_node_https.request)(u, {
+      method: options.method,
+      headers: options.headers,
+      signal: options.signal,
+      ca,
+      rejectUnauthorized: true,
+      agent: false
+    }, (res) => {
+      try {
+        const empty = [204, 205, 304].includes(res.statusCode);
+        if (empty) res.resume();
+        resolve(new Response(empty ? null : import_node_stream.Readable.toWeb(res), {
+          status: res.statusCode,
+          statusText: res.statusMessage,
+          headers: res.headers
+        }));
+      } catch (err) {
+        res.destroy();
+        reject(err);
+      }
+    });
+    req.on("error", reject);
+    req.end(options.body);
+  });
+}
+
 // src/client.mjs
 function normalizeEndpoints(rawUrl) {
   let clean = String(rawUrl || "").trim().replace(/\/+$/, "");
@@ -17243,7 +17289,7 @@ async function fetchWithTimeout(url, options, timeoutMs, externalSignal) {
     externalSignal.addEventListener("abort", onExternalAbort, { once: true });
   }
   try {
-    return await fetch(url, { ...options, signal: controller.signal });
+    return await modelFetch(url, { ...options, signal: controller.signal });
   } finally {
     clearTimeout(timer);
     if (externalSignal) {
@@ -17377,7 +17423,7 @@ async function chatCompletion(cfg, payload, externalSignal, onProgress = null) {
   }
   armIdleTimer(connectTimeoutMs, `\u7B49\u5F85\u6A21\u578B\u9996\u5B57\u54CD\u5E94\u8D85\u65F6\uFF08>${Math.round(connectTimeoutMs / 1e3)}s\uFF09`);
   try {
-    const resp = await fetch(`${apiBase}/chat/completions`, {
+    const resp = await modelFetch(`${apiBase}/chat/completions`, {
       method: "POST",
       headers: buildHeaders(cfg.apiKey, useStream ? { Accept: "text/event-stream, application/json" } : {}),
       body: JSON.stringify(reqPayload),
@@ -17552,8 +17598,8 @@ async function unloadLlamaSwap(cfg) {
 }
 
 // src/agent.mjs
-var import_node_fs2 = __toESM(require("node:fs"), 1);
-var import_node_path2 = __toESM(require("node:path"), 1);
+var import_node_fs3 = __toESM(require("node:fs"), 1);
+var import_node_path3 = __toESM(require("node:path"), 1);
 var import_node_crypto = __toESM(require("node:crypto"), 1);
 var import_node_child_process = require("node:child_process");
 var import_node_util = require("node:util");
@@ -17636,23 +17682,23 @@ function parseFallbackXmlToolCalls(text) {
   return calls;
 }
 function resolveSafePath(workspaceRoot, inputPath = ".") {
-  const realRoot = import_node_fs2.default.realpathSync(workspaceRoot);
+  const realRoot = import_node_fs3.default.realpathSync(workspaceRoot);
   const raw = String(inputPath || ".").trim() || ".";
-  const candidate = import_node_path2.default.isAbsolute(raw) ? import_node_path2.default.resolve(raw) : import_node_path2.default.resolve(realRoot, raw);
-  const rel = import_node_path2.default.relative(realRoot, candidate);
-  if (rel.startsWith("..") || import_node_path2.default.isAbsolute(rel)) {
+  const candidate = import_node_path3.default.isAbsolute(raw) ? import_node_path3.default.resolve(raw) : import_node_path3.default.resolve(realRoot, raw);
+  const rel = import_node_path3.default.relative(realRoot, candidate);
+  if (rel.startsWith("..") || import_node_path3.default.isAbsolute(rel)) {
     throw new Error(`\u8DEF\u5F84\u8D8A\u754C\uFF1A${raw} \u4E0D\u5728\u5DE5\u4F5C\u533A ${realRoot} \u5185`);
   }
   let existing = candidate;
-  while (!import_node_fs2.default.lstatSync(existing, { throwIfNoEntry: false })) {
-    const parent = import_node_path2.default.dirname(existing);
+  while (!import_node_fs3.default.lstatSync(existing, { throwIfNoEntry: false })) {
+    const parent = import_node_path3.default.dirname(existing);
     if (parent === existing) throw new Error("Cannot resolve workspace path");
     existing = parent;
   }
   {
-    const realCandidate = import_node_fs2.default.realpathSync(existing);
-    const realRel = import_node_path2.default.relative(realRoot, realCandidate);
-    if (realRel.startsWith("..") || import_node_path2.default.isAbsolute(realRel)) {
+    const realCandidate = import_node_fs3.default.realpathSync(existing);
+    const realRel = import_node_path3.default.relative(realRoot, realCandidate);
+    if (realRel.startsWith("..") || import_node_path3.default.isAbsolute(realRel)) {
       throw new Error(`\u7B26\u53F7\u94FE\u63A5\u8D8A\u754C\uFF1A${raw} \u6307\u5411\u5DE5\u4F5C\u533A\u5916\u90E8`);
     }
   }
@@ -17800,7 +17846,7 @@ async function runGrep(workspaceRoot, relOrAbsPath, query, isRegex, maxResults) 
   const { absPath } = resolveSafePath(workspaceRoot, relOrAbsPath);
   const limit = Math.min(120, Math.max(1, Number(maxResults) || 60));
   try {
-    const isDirTarget = import_node_fs2.default.existsSync(absPath) && import_node_fs2.default.statSync(absPath).isDirectory();
+    const isDirTarget = import_node_fs3.default.existsSync(absPath) && import_node_fs3.default.statSync(absPath).isDirectory();
     const rgArgs = [
       "--line-number",
       "--no-heading",
@@ -17850,20 +17896,20 @@ async function runGrep(workspaceRoot, relOrAbsPath, query, isRegex, maxResults) 
     if (hits.length >= limit) return;
     let stat2;
     try {
-      stat2 = import_node_fs2.default.statSync(fileAbs);
+      stat2 = import_node_fs3.default.statSync(fileAbs);
     } catch {
       return;
     }
     if (stat2.size > 1024 * 1024) return;
     let buf;
     try {
-      buf = import_node_fs2.default.readFileSync(fileAbs);
+      buf = import_node_fs3.default.readFileSync(fileAbs);
     } catch {
       return;
     }
     if (buf.includes(0)) return;
     const lines = buf.toString("utf8").split(/\r?\n/);
-    const rel = import_node_path2.default.relative(workspaceRoot, fileAbs);
+    const rel = import_node_path3.default.relative(workspaceRoot, fileAbs);
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
       const matched = matcher ? matcher.test(line) : line.toLowerCase().includes(needle);
@@ -17877,19 +17923,19 @@ async function runGrep(workspaceRoot, relOrAbsPath, query, isRegex, maxResults) 
     if (hits.length >= limit) return;
     let entries;
     try {
-      entries = import_node_fs2.default.readdirSync(dirAbs, { withFileTypes: true });
+      entries = import_node_fs3.default.readdirSync(dirAbs, { withFileTypes: true });
     } catch {
       return;
     }
     for (const ent of entries) {
       if (hits.length >= limit) break;
       if (IGNORED_DIRS.has(ent.name)) continue;
-      const full = import_node_path2.default.join(dirAbs, ent.name);
+      const full = import_node_path3.default.join(dirAbs, ent.name);
       if (ent.isDirectory()) walk(full);
       else if (ent.isFile()) scanFile(full);
     }
   };
-  const stat = import_node_fs2.default.statSync(absPath);
+  const stat = import_node_fs3.default.statSync(absPath);
   if (stat.isFile()) scanFile(absPath);
   else walk(absPath);
   return hits.length > 0 ? hits.join("\n").slice(0, 18e3) : "\u672A\u627E\u5230\u5339\u914D\u9879\u3002";
@@ -17972,7 +18018,7 @@ async function executeLocalTool({
       if (lines.length >= MAX_ENTRIES) return;
       let entries;
       try {
-        entries = import_node_fs2.default.readdirSync(dir, { withFileTypes: true });
+        entries = import_node_fs3.default.readdirSync(dir, { withFileTypes: true });
       } catch (e) {
         lines.push(`${prefix}[error: ${e.message}]`);
         return;
@@ -17991,7 +18037,7 @@ async function executeLocalTool({
         const suffix = ent.isDirectory() ? "/" : "";
         lines.push(`${prefix}${ent.name}${suffix}`);
         if (ent.isDirectory() && depth < maxDepth) {
-          walk(import_node_path2.default.join(dir, ent.name), depth + 1, `${prefix}  `);
+          walk(import_node_path3.default.join(dir, ent.name), depth + 1, `${prefix}  `);
         }
       }
     };
@@ -18013,15 +18059,15 @@ ${lines.join("\n") || "(empty)"}`;
       if (matches.length >= MAX_MATCHES) return;
       let entries;
       try {
-        entries = import_node_fs2.default.readdirSync(dir, { withFileTypes: true });
+        entries = import_node_fs3.default.readdirSync(dir, { withFileTypes: true });
       } catch {
         return;
       }
       for (const ent of entries) {
         if (matches.length >= MAX_MATCHES) break;
         if (IGNORED_DIRS.has(ent.name)) continue;
-        const full = import_node_path2.default.join(dir, ent.name);
-        const rel = import_node_path2.default.relative(workspaceRoot, full);
+        const full = import_node_path3.default.join(dir, ent.name);
+        const rel = import_node_path3.default.relative(workspaceRoot, full);
         if (ent.isDirectory()) {
           walk(full);
         } else {
@@ -18047,13 +18093,13 @@ ${lines.join("\n") || "(empty)"}`;
   }
   if (name === "read_file") {
     const { absPath, relPath } = resolveSafePath(workspaceRoot, args.path);
-    if (!import_node_fs2.default.existsSync(absPath)) return `\u9519\u8BEF\uFF1A\u6587\u4EF6\u4E0D\u5B58\u5728 ${relPath}`;
-    const stat = import_node_fs2.default.statSync(absPath);
+    if (!import_node_fs3.default.existsSync(absPath)) return `\u9519\u8BEF\uFF1A\u6587\u4EF6\u4E0D\u5B58\u5728 ${relPath}`;
+    const stat = import_node_fs3.default.statSync(absPath);
     if (stat.isDirectory()) return `\u9519\u8BEF\uFF1A${relPath} \u662F\u76EE\u5F55\uFF0C\u8BF7\u4F7F\u7528 list_dir`;
     if (stat.size > 4 * 1024 * 1024) {
       return `\u9519\u8BEF\uFF1A\u6587\u4EF6 ${relPath} \u8D85\u8FC7 4MB\uFF0C\u8DF3\u8FC7\u76F4\u63A5\u8BFB\u53D6\uFF0C\u8BF7\u4F7F\u7528 grep_search \u5B9A\u4F4D\u3002`;
     }
-    const buf = import_node_fs2.default.readFileSync(absPath);
+    const buf = import_node_fs3.default.readFileSync(absPath);
     if (buf.subarray(0, 4096).includes(0)) {
       return `\u9519\u8BEF\uFF1A${relPath} \u4F3C\u4E4E\u662F\u4E8C\u8FDB\u5236\u6587\u4EF6\uFF0C\u65E0\u6CD5\u4F5C\u4E3A\u6587\u672C\u8BFB\u53D6\u3002`;
     }
@@ -18082,8 +18128,8 @@ ${clipped}`;
   if (name === "write_file") {
     const { absPath, relPath } = resolveSafePath(workspaceRoot, args.path);
     const content = String(args.content ?? "");
-    import_node_fs2.default.mkdirSync(import_node_path2.default.dirname(absPath), { recursive: true });
-    import_node_fs2.default.writeFileSync(absPath, content, "utf8");
+    import_node_fs3.default.mkdirSync(import_node_path3.default.dirname(absPath), { recursive: true });
+    import_node_fs3.default.writeFileSync(absPath, content, "utf8");
     tracker.filesModified.add(relPath);
     if (tracker.readRanges) {
       for (const k of tracker.readRanges.keys()) {
@@ -18094,9 +18140,9 @@ ${clipped}`;
   }
   if (name === "edit_file") {
     const { absPath, relPath } = resolveSafePath(workspaceRoot, args.path);
-    if (!import_node_fs2.default.existsSync(absPath)) return `\u9519\u8BEF\uFF1A\u6587\u4EF6\u4E0D\u5B58\u5728 ${relPath}`;
+    if (!import_node_fs3.default.existsSync(absPath)) return `\u9519\u8BEF\uFF1A\u6587\u4EF6\u4E0D\u5B58\u5728 ${relPath}`;
     const editList = Array.isArray(args.edits) && args.edits.length > 0 ? args.edits : [{ target: args.target, replacement: args.replacement, replace_all: args.replace_all }];
-    let updated = import_node_fs2.default.readFileSync(absPath, "utf8");
+    let updated = import_node_fs3.default.readFileSync(absPath, "utf8");
     let totalReplaced = 0;
     for (let i = 0; i < editList.length; i++) {
       const item = editList[i] || {};
@@ -18114,7 +18160,7 @@ ${clipped}`;
       updated = replaceAll ? updated.split(target).join(replacement) : updated.replace(target, replacement);
       totalReplaced += replaceAll ? occurrences : 1;
     }
-    import_node_fs2.default.writeFileSync(absPath, updated, "utf8");
+    import_node_fs3.default.writeFileSync(absPath, updated, "utf8");
     tracker.filesModified.add(relPath);
     if (tracker.readRanges) {
       for (const k of tracker.readRanges.keys()) {
@@ -18315,8 +18361,8 @@ var LocalWorkerManager = class {
         if (!wsRaw) {
           throw new Error("\u975E\u76F4\u804A\u6A21\u5F0F\u4E0B\u5FC5\u987B\u63D0\u4F9B workspace \u7EDD\u5BF9\u8DEF\u5F84\u3002");
         }
-        resolvedWorkspace = import_node_path2.default.resolve(wsRaw);
-        if (!import_node_fs2.default.existsSync(resolvedWorkspace) || !import_node_fs2.default.statSync(resolvedWorkspace).isDirectory()) {
+        resolvedWorkspace = import_node_path3.default.resolve(wsRaw);
+        if (!import_node_fs3.default.existsSync(resolvedWorkspace) || !import_node_fs3.default.statSync(resolvedWorkspace).isDirectory()) {
           throw new Error(`\u5DE5\u4F5C\u533A\u76EE\u5F55\u4E0D\u5B58\u5728\u6216\u4E0D\u53EF\u8BBF\u95EE: ${resolvedWorkspace}`);
         }
       }
@@ -18704,8 +18750,8 @@ function formatRunningSnapshotForOrchestrator(snap) {
 }
 
 // src/analysis.mjs
-var import_node_fs3 = __toESM(require("node:fs"), 1);
-var import_node_path3 = __toESM(require("node:path"), 1);
+var import_node_fs4 = __toESM(require("node:fs"), 1);
+var import_node_path4 = __toESM(require("node:path"), 1);
 var import_node_child_process2 = require("node:child_process");
 var analysisTool = {
   name: "local_analyze_files",
@@ -18735,8 +18781,8 @@ var analysisTool = {
   }
 };
 function inside(root, candidate) {
-  const rel = import_node_path3.default.relative(root, candidate);
-  if (import_node_path3.default.isAbsolute(rel) || rel === ".." || rel.startsWith(".." + import_node_path3.default.sep))
+  const rel = import_node_path4.default.relative(root, candidate);
+  if (import_node_path4.default.isAbsolute(rel) || rel === ".." || rel.startsWith(".." + import_node_path4.default.sep))
     throw Error("Outside workspace");
 }
 function readFiles(root, workspace, files = []) {
@@ -18745,35 +18791,35 @@ function readFiles(root, workspace, files = []) {
   if (!files.length) return {};
   if (workspace != null && typeof workspace !== "string")
     throw Error("Invalid workspace");
-  const dir = import_node_fs3.default.realpathSync(import_node_path3.default.resolve(root, workspace || "."));
-  inside(import_node_fs3.default.realpathSync(root), dir);
+  const dir = import_node_fs4.default.realpathSync(import_node_path4.default.resolve(root, workspace || "."));
+  inside(import_node_fs4.default.realpathSync(root), dir);
   let remaining = 256 * 1024;
   const data = /* @__PURE__ */ Object.create(null);
   for (const file of files) {
-    if (typeof file !== "string" || import_node_path3.default.isAbsolute(file) || file.split(/[\\/]/).some((p) => p.startsWith(".")))
+    if (typeof file !== "string" || import_node_path4.default.isAbsolute(file) || file.split(/[\\/]/).some((p) => p.startsWith(".")))
       throw Error("Use project-relative, non-hidden paths");
-    const full = import_node_path3.default.join(dir, file);
-    const actual = import_node_fs3.default.realpathSync(full);
+    const full = import_node_path4.default.join(dir, file);
+    const actual = import_node_fs4.default.realpathSync(full);
     inside(dir, actual);
     if (actual !== full || /(^id_|credential|secret|password|\.(pem|key|p12|pfx|kdbx)$)/i.test(
-      import_node_path3.default.basename(file)
+      import_node_path4.default.basename(file)
     ))
       throw Error("Refusing link or sensitive filename");
-    const fd = import_node_fs3.default.openSync(
+    const fd = import_node_fs4.default.openSync(
       actual,
-      import_node_fs3.default.constants.O_RDONLY | import_node_fs3.default.constants.O_NONBLOCK | (import_node_fs3.default.constants.O_NOFOLLOW || 0)
+      import_node_fs4.default.constants.O_RDONLY | import_node_fs4.default.constants.O_NONBLOCK | (import_node_fs4.default.constants.O_NOFOLLOW || 0)
     );
     try {
-      const stat = import_node_fs3.default.fstatSync(fd);
+      const stat = import_node_fs4.default.fstatSync(fd);
       if (!stat.isFile() || stat.size > remaining)
         throw Error("Regular UTF-8 files only, 256 KiB total");
       const bytes = Buffer.alloc(stat.size);
-      if (import_node_fs3.default.readSync(fd, bytes) !== bytes.length || bytes.includes(0))
+      if (import_node_fs4.default.readSync(fd, bytes) !== bytes.length || bytes.includes(0))
         throw Error("Binary or incomplete file");
       data[file] = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
       remaining -= bytes.length;
     } finally {
-      import_node_fs3.default.closeSync(fd);
+      import_node_fs4.default.closeSync(fd);
     }
   }
   return data;
@@ -18865,18 +18911,18 @@ function parseDataDir() {
     if (arg.startsWith("--data-dir=")) return arg.slice("--data-dir=".length);
     if (arg.startsWith("--data_dir=")) return arg.slice("--data_dir=".length);
   }
-  return import_node_path4.default.join(import_node_os.default.homedir(), ".gemini", "config", "plugin-data", "local-orchestrator");
+  return import_node_path5.default.join(import_node_os2.default.homedir(), ".gemini", "config", "plugin-data", "local-orchestrator");
 }
 function resolveAppHtmlPath() {
   if (process.env.LOCAL_ORCHESTRATOR_APP_HTML) {
     return process.env.LOCAL_ORCHESTRATOR_APP_HTML;
   }
-  return import_node_path4.default.join(__dirname, "app.html");
+  return import_node_path5.default.join(__dirname, "app.html");
 }
 var store = new Store(parseDataDir());
 var workerManager = new LocalWorkerManager(store);
 var server = new Server(
-  { name: "local-orchestrator", version: "1.5.0" },
+  { name: "local-orchestrator", version: "1.5.1" },
   {
     capabilities: {
       tools: {},
@@ -18910,15 +18956,15 @@ server.setRequestHandler(ListResourcesRequestSchema, async () => ({
     }
   ]
 }));
-server.setRequestHandler(ReadResourceRequestSchema, async (request) => {
-  if (request.params.uri !== APP_URI) {
-    throw new Error(`Unknown resource: ${request.params.uri}`);
+server.setRequestHandler(ReadResourceRequestSchema, async (request2) => {
+  if (request2.params.uri !== APP_URI) {
+    throw new Error(`Unknown resource: ${request2.params.uri}`);
   }
   const htmlPath = resolveAppHtmlPath();
-  if (!import_node_fs4.default.existsSync(htmlPath)) {
+  if (!import_node_fs5.default.existsSync(htmlPath)) {
     throw new Error(`UI bundle not found at ${htmlPath}`);
   }
-  const html = import_node_fs4.default.readFileSync(htmlPath, "utf8");
+  const html = import_node_fs5.default.readFileSync(htmlPath, "utf8");
   return {
     contents: [
       {
@@ -19197,12 +19243,12 @@ async function probeAndSyncModels(cfgOverride = null, persist = true) {
   }
   return { ...probe, selectedModel: nextSelected };
 }
-server.setRequestHandler(CallToolRequestSchema, async (request, { signal }) => {
-  const { name, arguments: rawArgs } = request.params;
+server.setRequestHandler(CallToolRequestSchema, async (request2, { signal }) => {
+  const { name, arguments: rawArgs } = request2.params;
   const args = rawArgs && typeof rawArgs === "object" ? rawArgs : {};
   try {
     if (name === analysisTool.name) {
-      if (!args.workspace || !import_node_path4.default.isAbsolute(args.workspace)) throw Error("Provide an absolute workspace");
+      if (!args.workspace || !import_node_path5.default.isAbsolute(args.workspace)) throw Error("Provide an absolute workspace");
       return await analyze(store.loadConfig(), args, args.workspace, signal);
     }
     if (name === "open_local_orchestrator") {

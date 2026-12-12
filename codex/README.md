@@ -48,6 +48,13 @@ codex mcp add local-proxy -- node "$PWD/codex/server.cjs" --root=/absolute/path/
 
 ## 使用
 
+Codex 版通过聊天框调用，没有独立面板。在已安装插件的新会话中输入：
+
+- `$local-proxy 列出可用模型`
+- `$local-proxy 让本地模型阅读 README.md，概括安装步骤`
+
+也可以直接要求 Codex 调用 `local_list_models` 或 `local_analyze_files`。文件须位于配置的 workspaceRoot 下。
+
 让 Codex 调用 local_analyze_files，例如：
 
 ```json
@@ -55,3 +62,9 @@ codex mcp add local-proxy -- node "$PWD/codex/server.cjs" --root=/absolute/path/
 ```
 
 设定 model 可覆盖单次模型，prefix_cache 控制本次 Strata 固定前缀。默认生成预算 4096 Token，返回最多 1800 个字符。每次独立调用都会从磁盘读文件，重复提问保持文件顺序。不要传入密钥、生产配置或未获授权的资料。文件名检查不检测文本中的秘密。仅把回答当作参考资料。
+
+## 使用私有 HTTPS 证书
+
+在运行插件的用户目录下，将通过可信渠道核对过的 PEM 公开证书放到 `~/.config/local-orchestrator/certs/<主机名>-<端口>.pem`，例如 `example.internal-8443.pem`。使用 HTTPS 地址，并确保证书的 SAN 包含访问的主机名或 IPv4 地址。只复制公开证书，私钥留在服务端。三个插件共享此约定。匹配的地址强制使用 HTTPS，校验证书和主机名，不跟随重定向。其他地址沿用运行时的默认信任设置。
+
+Codex 的 `useDshCredentials: true` 在无 sshHost 时要求 Codex 和 DSH 的 baseUrl 是完全相同的 HTTPS 地址。续期时同步更新公开证书。此次客户端改动需要重新加载插件进程。

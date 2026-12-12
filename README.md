@@ -2,7 +2,7 @@
 
 Antigravity 插件：将云端 Antigravity 设为 **Orchestrator（主控编排器）**，在会话中把重上下文子任务（大范围代码调研、批量写/改代码、补测试、写文档、跑终端排查命令等）派发给你的本地大模型执行（如 `llama-swap`、Ollama、vLLM、LM Studio 或任意 OpenAI 兼容接口）。本地模型独立完成多轮工具循环后仅返回精简结构化汇报，最大程度节省云端 Token。
 
-## MCP 与三个客户端（v1.5.0）
+## MCP 与三个客户端（v1.5.1）
 
 - **Antigravity** 沿用 mcp_config.json、dist/server.cjs 和原面板。local_dispatch_task 支持多轮工具与 resume_task_id。local_analyze_files 直接读取指定文件、一次性回答，不启动 Agent。
 - **[Codex 插件](codex/README.md)** 提供独立只读 stdio 入口。通过 Codex marketplace 安装，或注册 codex/server.cjs。无需 npm install。
@@ -64,3 +64,5 @@ npm run build
 ## License
 
 MIT
+
+使用私有 CA 或自签证书时，按 [HTTPS 证书说明](codex/README.md#使用私有-https-证书) 配置每个主机和端口的证书。适用于 Antigravity、Codex 和同步了新版 MCP 的 DSH。

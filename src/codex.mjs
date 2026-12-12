@@ -26,7 +26,7 @@ const store = {
     // Only reuse DSH credentials with its own endpoint or an explicitly configured SSH alias.
     const sshHost = option("ssh") || raw.sshHost;
     const endpoint =
-      raw.useDshCredentials === true && sshHost
+      raw.useDshCredentials === true && (sshHost || raw.baseUrl?.startsWith("https://"))
         ? JSON.parse(
             fs.readFileSync(
               path.join(os.homedir(), ".dsh", "local-proxy", "config.json"),
@@ -34,6 +34,8 @@ const store = {
             ),
           )
         : raw;
+    if (!sshHost && endpoint !== raw && endpoint.baseUrl !== raw.baseUrl)
+      throw Error("DSH and Codex must use the same HTTPS endpoint");
     return {
       baseUrl: endpoint.baseUrl,
       apiKey: raw.apiKey ?? endpoint.apiKey,
