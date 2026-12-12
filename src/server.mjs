@@ -40,7 +40,7 @@ const store = new Store(parseDataDir());
 const workerManager = new LocalWorkerManager(store);
 
 const server = new Server(
-  { name: "local-orchestrator", version: "1.6.0" },
+  { name: "local-orchestrator", version: "1.6.1" },
   {
     capabilities: {
       tools: {},

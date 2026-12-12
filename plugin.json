@@ -2,7 +2,7 @@
   "name": "local-orchestrator",
   "displayName": "本地编排器",
   "description": "将 Antigravity 变为本地大模型编排器（Orchestrator）：连接 llama-swap、Ollama、vLLM 或任意 OpenAI 兼容本地 API，支持 SSE 流式空闲超时、KV Cache 原地续跑（resume_task_id）、预算收敛守卫与后台任务盘点，让本地模型独立执行读代码、改文件、跑命令等工具循环并汇报精简结果，大幅节省云端 Token。",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "打开本地编排器面板配置 API 并选择本地模型",

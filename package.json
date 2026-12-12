@@ -1,6 +1,6 @@
 {
   "name": "antigravity-plugin-local-orchestrator",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Antigravity 本地大模型编排器插件：接入 llama-swap / Ollama / vLLM 或任意 OpenAI 兼容本地 API，将重上下文子任务下放给本地模型执行，大幅节省云端 Token。",
   "main": "dist/server.cjs",
   "scripts": {

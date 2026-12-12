@@ -1,3 +1,4 @@
+import { modes } from "./review.mjs";
 import { tuningSchema, tuningFor } from "./tuning.mjs";
 import { channel } from "./connection.mjs";
 import { randomUUID } from "node:crypto";
@@ -7,7 +8,7 @@ import { ReadResourceRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { fetchModels, warmupModel, unloadLlamaSwap } from "./client.mjs";
 import { analyze, modelIds } from "./analysis.mjs";
 
-const uri = "ui://local-proxy/console-v1.html";
+const uri = "ui://local-proxy/console-v2.html";
 const resource = {
   uri,
   name: "本地模型管理",
@@ -44,6 +45,7 @@ export function createPanel(server, store) {
             enum: ["refresh", "warm", "unload", "ask", "save", "tune"],
           },
           model: { type: "string" },
+          permission: { type: "string", enum: modes },
           tuning: tuningSchema,
           box: { type: "string", maxLength: 16384 },
           task: { type: "string", maxLength: 16000 },
@@ -135,7 +137,7 @@ export function createPanel(server, store) {
         throw Error("任务长度上限为 16000 字符");
       const r = await analyze(
         cfg,
-        { task: args.task, model },
+        { task: args.task, model, permission: args.permission },
         null,
         signal,
         true,

@@ -117,6 +117,11 @@
     #grid input,#grid select {width:100%;display:block;color:var(--ink);font-size:14px;margin-top:4px}
     #apply {margin-left:auto;background:var(--accent);color:var(--bg)}
     #paramsNote {display:block;margin:8px 0}
+    #permissions {display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--sub);margin-top:8px}
+    #permissions button {flex:1;border-color:transparent;background:transparent;padding:6px}
+    #permissions [aria-pressed=true] {background:var(--bg);border-color:var(--line);color:var(--accent);font-weight:600}
+    #permissions #full_exec[aria-pressed=true] {color:light-dark(#994207,#ffbd82);border-color:#df9863}
+    #scope {display:block;margin:6px 0 12px}
     #name {
       margin: 6px 0 13px;
       display: block;
@@ -275,7 +280,13 @@
         ><small id="tokens">尚未运行</small>
       </div>
     </div>
-    <label for="task">交给本地子代理</label>
+    <div class="row"><label for="task">交给本地子代理</label><small style="margin-left:auto">权限仅限本面板</small></div>
+    <div id="permissions" role="group" aria-label="子代理权限">
+      <button id="read_only" aria-pressed="true">只读</button>
+      <button id="edit_files" aria-pressed="false">读写</button>
+      <button id="full_exec" aria-pressed="false">执行</button>
+    </div>
+    <small id="scope" role="status"></small>
     <textarea
       rows="3"
       id="task"
@@ -291,7 +302,7 @@
       <summary>本面板最近任务</summary>
       <div id="history"></div>
     </details>
-    <footer>本地只读 · 修改和执行请求交回当前 Codex 会话审批</footer>
+    <footer>子代理只提建议 · 写入和命令由当前 Codex 会话审核并操作</footer>
     <dialog id="dialog">
       <h2 id="title"></h2>
       <p id="message"></p>
