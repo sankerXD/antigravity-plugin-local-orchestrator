@@ -1,6 +1,6 @@
 {
   "name": "local-proxy",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "description": "Read-only analysis via a local OpenAI-compatible model and optional Strata shared prefixes.",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",

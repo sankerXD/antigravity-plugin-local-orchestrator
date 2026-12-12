@@ -1,6 +1,6 @@
 # Local Proxy for Codex
 
-Node.js 20+。工具以 stdio 运行。仅注册 local_list_models 和 local_analyze_files，没有本地模型自主执行命令、修改文件或读取会话历史的工具。
+Node.js 20+。工具以 stdio 运行。提供 open_local_proxy 面板、面板内操作、local_list_models 和 local_analyze_files，没有本地模型自主执行命令、修改文件或读取会话历史的工具。
 
 ## 安装
 
@@ -48,7 +48,9 @@ codex mcp add local-proxy -- node "$PWD/codex/server.cjs" --root=/absolute/path/
 
 ## 使用
 
-Codex 版通过聊天框调用，没有独立面板。在已安装插件的新会话中输入：
+支持 MCP Extensions 的桌面端可从主侧栏或会话侧面板打开 Local Proxy，也可使用 [桌面快捷入口](codex://plugins/local-proxy@sanker-local/app/open_local_proxy)。需要把操作建议交回已有会话时，优先从该会话的侧面板打开。主侧栏入口使用单独的会话。也可以直接在聊天中输入：
+
+- `$local-proxy 打开本地模型面板`
 
 - `$local-proxy 列出可用模型`
 - `$local-proxy 让本地模型阅读 README.md，概括安装步骤`
@@ -68,3 +70,17 @@ Codex 版通过聊天框调用，没有独立面板。在已安装插件的新�
 在运行插件的用户目录下，将通过可信渠道核对过的 PEM 公开证书放到 `~/.config/local-orchestrator/certs/<主机名>-<端口>.pem`，例如 `example.internal-8443.pem`。使用 HTTPS 地址，并确保证书的 SAN 包含访问的主机名或 IPv4 地址。只复制公开证书，私钥留在服务端。三个插件共享此约定。匹配的地址强制使用 HTTPS，校验证书和主机名，不跟随重定向。其他地址沿用运行时的默认信任设置。
 
 Codex 的 `useDshCredentials: true` 在无 sshHost 时要求 Codex 和 DSH 的 baseUrl 是完全相同的 HTTPS 地址。续期时同步更新公开证书。此次客户端改动需要重新加载插件进程。
+
+面板提供模型选择、刷新、预热、卸载、纯文本派发和当前面板最近十次任务的统计。模型选择只影响当前面板。contextLimits 可在 Codex 配置中按模型 ID 指定上下文 token 上限。用量是一次本地请求的输入和输出总和，速度为输出 token 除以请求耗时，含网络与预填充。未报告用量时显示未知。子代理可通过结构化答复提问或申请操作。需要修改和执行时，面板仅交回当前 Codex 会话审核，宿主不支持发消息时请复制请求。面板一小时无操作过期。
+
+### 连接设置
+
+打开本地模型面板，在「刷新」旁点「连接设置」。可填写 HTTPS API 地址并选择复用同地址的 DSH 密钥、Codex 独立密钥或不使用密钥。「测试并保存」读取模型列表后再写入 Codex 配置。地址变更时需重新提供独立密钥。新地址使用私有 CA 时须先按主机和端口配置证书。SSH 模式下请先在配置文件中切换为 HTTPS。
+
+面板不会回显密钥。设置通过 Web Crypto 加密后交给本机 MCP 进程，独立密钥保存在本机用户可读写的 JSON 文件中（0600，明文）。请勿将密钥粘贴到聊天中。更新连接后请重新打开其他面板。
+
+### 模型参数
+
+在模型名称下展开「模型参数」。参数按模型 ID 保存在 Codex 配置中，切换服务地址时清空。初始值为低思考、4096 token、服务默认温度、单轮 300 秒、最多 20 次工具调用。可选择服务默认、关闭、低、中、高、极高，模型服务决定实际支持程度。单轮输出 256–131072 token，温度留空或 0–2，单轮 15–900 秒，工具 1–40 步。
+
+保存后面板和 local_analyze_files 共用参数。单次显式 reasoning_effort 优先。保存参数的模型可用 search_snapshot 在提交的文本及指定文件快照中按字面量计数、定位行号，每次调用计一步，用尽后只请求最终答案。不会读取其他文件或执行命令。工具步数不限制 Codex 本身。推理总预算约 930 秒，面板显示完整回答，返回云端的分析摘要仍限 1800 字符。

@@ -79,3 +79,20 @@ for (const name of ["codex", "dsh"]) {
     },
   });
 }
+
+const panel = await esbuild.build({
+  entryPoints: ["src/panel-app.mjs"],
+  bundle: true,
+  platform: "browser",
+  format: "iife",
+  minify: true,
+  write: false,
+});
+fs.writeFileSync(
+  "codex/panel.html",
+  fs
+    .readFileSync("src/panel.html", "utf8")
+    .replace("/*BUNDLE*/", () =>
+      panel.outputFiles[0].text.replace(/<\/script/gi, "<\\/script"),
+    ),
+);

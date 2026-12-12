@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      --ink: #192524;
+      --muted: #627270;
+      --line: #dde6e3;
+      --bg: #fff;
+      --sub: #f4f7f6;
+      --accent: #087960;
+      --soft: #e2f5ed;
+      font: 14px/1.5 system-ui;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    @media (prefers-color-scheme: dark) {
+      body {
+        --ink: #edf4f2;
+        --muted: #abbdb8;
+        --line: #374744;
+        --bg: #19211f;
+        --sub: #242f2d;
+        --accent: #66d9b5;
+        --soft: #173e34;
+      }
+    }
+    main {
+      padding: 18px;
+      max-width: 840px;
+      margin: auto;
+    }
+    header,
+    .row,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    header {
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 17px;
+      margin: 0;
+    }
+    small,
+    #note,
+    footer {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    button,
+    select,
+    input,
+    textarea {
+      font: inherit;
+      color: inherit;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 11px;
+      min-width: 0;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button:hover {
+      background: var(--soft);
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    button:focus-visible,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--accent);
+    }
+    #status {
+      border-radius: 20px;
+      padding: 3px 9px;
+      color: var(--accent);
+      background: var(--soft);
+      font-size: 12px;
+    }
+    #settings,
+    #go,
+    #yes {
+      margin-left: auto;
+    }
+    select {
+      flex: 1;
+      width: 100%;
+      font-weight: 550;
+    }
+    #connection {background:var(--sub);padding:14px;border-radius:12px;margin-bottom:16px}
+    #connection label, #connection small {display:block;margin-bottom:10px;overflow-wrap:anywhere}
+    #connection input, #connection select {display:block;width:100%;margin-top:4px;font-weight:400}
+    #connection [hidden] {display:none}
+    #save {margin-left:auto;background:var(--accent);color:var(--bg)}
+    #feedback {color:#ca493b}
+    #parameters {background:var(--sub);padding:10px 14px;border-radius:12px;margin:0 0 12px}
+    #parameters summary {color:var(--ink);font-weight:550}
+    #brief {font-weight:400;margin-left:6px}
+    #grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+    #grid label {font-size:12px;color:var(--muted)}
+    #grid input,#grid select {width:100%;display:block;color:var(--ink);font-size:14px;margin-top:4px}
+    #apply {margin-left:auto;background:var(--accent);color:var(--bg)}
+    #paramsNote {display:block;margin:8px 0}
+    #name {
+      margin: 6px 0 13px;
+      display: block;
+      overflow-wrap: anywhere;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      background: var(--sub);
+      border-radius: 13px;
+      margin: 14px 0;
+      padding: 13px 0;
+    }
+    .stats div {
+      padding: 0 13px;
+      min-width: 0;
+    }
+    .stats div + div {
+      border-left: 1px solid var(--line);
+    }
+    b {
+      font: 600 18px/1.6 system-ui;
+      font-variant-numeric: tabular-nums;
+      display: block;
+      overflow-wrap: anywhere;
+    }
+    progress {
+      display: block;
+      width: 100%;
+      height: 6px;
+      accent-color: var(--accent);
+    }
+    textarea {
+      display: block;
+      resize: vertical;
+      width: 100%;
+      margin: 8px 0;
+    }
+    #go,
+    #yes {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: transparent;
+    }
+    #result,
+    dialog p {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-height: 270px;
+      overflow: auto;
+    }
+    #result:not(:empty) {
+      padding: 12px;
+      background: var(--sub);
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+    dialog {
+      width: min(94%, 440px);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: var(--bg);
+      border-radius: 16px;
+    }
+    dialog::backdrop {
+      background: #10252055;
+    }
+    details {
+      margin: 12px 0;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--muted);
+    }
+    #history div {
+      padding: 7px 0;
+      border-bottom: 1px solid var(--line);
+      overflow-wrap: anywhere;
+      font-size: 12px;
+    }
+    #note {
+      margin: 8px 0;
+      overflow-wrap: anywhere;
+    }
+    #note.error {
+      color: #d75039;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+    @media (max-width: 480px) {
+      main {
+        padding: 12px;
+      }
+      .stats div {
+        padding: 0 7px;
+      }
+      b {
+        font-size: 15px;
+      }
+      select {
+        flex-basis: 100%;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <h2>本地模型</h2>
+      <span id="status">连接中</span><button id="settings" hidden aria-expanded="false">连接设置</button><button id="refresh">刷新</button>
+    </header>
+    <section id="connection" hidden>
+      <label>API 地址<input id="url" type="url" placeholder="https://host:port/v1" spellcheck="false" autocomplete="off"></label>
+      <label>密钥来源<select id="mode">
+        <option value="own">Codex 独立密钥</option>
+        <option value="shared" id="shared">复用 DSH 密钥</option>
+        <option value="none">不使用密钥</option>
+      </select></label>
+      <label id="keyRow">API Key<input id="key" type="password" autocomplete="new-password" spellcheck="false" maxlength="4096"></label>
+      <small id="hint"></small>
+      <small id="feedback" role="status"></small>
+      <div class="row"><button id="cancel">取消</button><button id="save">测试并保存</button></div>
+    </section>
+    <div class="row">
+      <select id="model" aria-label="选择模型"></select
+      ><button id="warm">预热</button><button id="unload">释放显存</button>
+    </div>
+    <small id="name"></small>
+    <details id="parameters" hidden>
+      <summary>模型参数 <small id="brief"></small></summary>
+      <div id="grid">
+        <label>思考等级<select id="reasoningEffort">
+          <option value="">服务默认</option><option value="none">关闭</option>
+          <option value="low">低</option><option value="medium">中</option>
+          <option value="high">高</option><option value="xhigh">极高 (xhigh)</option>
+        </select></label>
+        <label>单轮最大输出 · token<input id="maxTokens" type="number" min="256" max="131072" required></label>
+        <label>采样温度 · 0–2<input id="temperature" type="number" min="0" max="2" step="any" placeholder="服务默认"></label>
+        <label>单轮超时 · 秒<input id="timeoutSec" type="number" min="15" max="900" required></label>
+        <label>最大工具步数 · 1–40<input id="maxTurns" type="number" min="1" max="40" required></label>
+      </div>
+      <small>仅保存到当前模型，面板和 Codex 文件分析共用。工具只能检索本次提交的内容。</small>
+      <small id="paramsNote" role="status"></small>
+      <div class="row"><button id="revert">撤销修改</button><button id="apply">保存模型参数</button></div>
+    </details>
+    <div class="stats">
+      <div>
+        <small>上下文 · token</small><b id="ctx">—</b
+        ><progress id="bar" hidden></progress><small id="ratio"></small>
+      </div>
+      <div>
+        <small>平均速度</small><b id="speed">—</b><small>tok/s · 含等待</small>
+      </div>
+      <div>
+        <small>任务耗时</small><b id="duration">—</b
+        ><small id="tokens">尚未运行</small>
+      </div>
+    </div>
+    <label for="task">交给本地子代理</label>
+    <textarea
+      rows="3"
+      id="task"
+      maxlength="16000"
+      placeholder="输入问题或粘贴要分析的内容。需要项目文件时，请在聊天中指定文件。"
+    ></textarea>
+    <div class="row">
+      <small>仅发送输入框中的内容及追问</small><button id="go">派发任务</button>
+    </div>
+    <div role="status" id="note"></div>
+    <div id="result"></div>
+    <details>
+      <summary>本面板最近任务</summary>
+      <div id="history"></div>
+    </details>
+    <footer>本地只读 · 修改和执行请求交回当前 Codex 会话审批</footer>
+    <dialog id="dialog">
+      <h2 id="title"></h2>
+      <p id="message"></p>
+      <textarea
+        hidden
+        id="answer"
+        placeholder="输入答复"
+        aria-label="答复"
+      ></textarea>
+      <div class="row">
+        <button id="no">取消</button><button id="yes">确认</button>
+      </div>
+    </dialog>
+  </main>
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+  <script>
+    /*BUNDLE*/
+  </script>
+</html>

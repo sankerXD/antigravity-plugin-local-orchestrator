@@ -1,3 +1,4 @@
+import { createPanel } from "./panel.mjs";
 // Minimal MCP surface for Codex (stdio) and the trusted DSH adapter (in memory).
 import path from "node:path";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
@@ -13,7 +14,7 @@ import { fetchModels } from "./client.mjs";
 
 export function core(store, dsh = false) {
   const server = new Server(
-    { name: "local-orchestrator", version: "1.5.1" },
+    { name: "local-orchestrator", version: "1.6.0" },
     { capabilities: { tools: {}, resources: {} } },
   );
   const workers = dsh ? new LocalWorkerManager(store) : null;
@@ -25,6 +26,8 @@ export function core(store, dsh = false) {
       inputSchema: { type: "object", properties: {} },
     },
   ];
+  const panel = dsh ? null : createPanel(server, store);
+  if (panel) tools.push(...panel.tools);
   if (dsh) {
     for (const name of [
       "local_dispatch_task",
@@ -39,7 +42,7 @@ export function core(store, dsh = false) {
       });
   }
   server.setRequestHandler(ListResourcesRequestSchema, async () => ({
-    resources: [],
+    resources: panel?.resources || [],
   }));
   server.setRequestHandler(ListResourceTemplatesRequestSchema, async () => ({
     resourceTemplates: [],
@@ -48,6 +51,8 @@ export function core(store, dsh = false) {
   server.setRequestHandler(CallToolRequestSchema, async (req, { signal }) => {
     const { name, arguments: args = {} } = req.params;
     try {
+      if (panel?.tools.some((t) => t.name === name))
+        return await panel.call(name, args, signal);
       const cfg = store.loadConfig();
       if (name === analysisTool.name) {
         const root = dsh ? args.workspace : cfg.workspaceRoot;

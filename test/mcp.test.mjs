@@ -22,6 +22,12 @@ for (const codex of [true, false])
       let text = "";
       for await (const chunk of req) text += chunk;
       seen.push(JSON.parse(text));
+      const body = seen.at(-1);
+      if (body.tools && body.messages.at(-1).content.includes("search-test")) {
+        return res.end(JSON.stringify({choices:[{message:{content:null,tool_calls:[
+          {id:"q1",type:"function",function:{name:"search_snapshot",arguments:JSON.stringify({query:"abc"})}}
+        ]}}]}));
+      }
       res.end(
         JSON.stringify({
           choices: [{ message: { content: "<think>private</think>summary" } }],
@@ -54,7 +60,54 @@ for (const codex of [true, false])
     assert(names.includes("local_analyze_files"));
     assert.equal(names.includes("local_dispatch_task"), !codex);
     if (codex) {
-      assert.equal(names.length, 2);
+      assert(names.includes("open_local_proxy"));
+      const launch = (await client.listTools()).tools.find(t => t.name === "open_local_proxy");
+      assert.deepEqual(launch._meta["openai/ui"].entrypoints, [
+        { type: "global" }, { type: "thread" },
+      ]);
+      assert.equal(launch._meta.ui.resourceUri, (await client.listResources()).resources[0].uri);
+      const call = (name, args = {}) =>
+        client.callTool({ name, arguments: args });
+      const opened = await call("open_local_proxy");
+      assert(!opened.isError);
+      assert(!JSON.stringify(opened).includes("Bearer"));
+      const uri = (await client.listResources()).resources[0].uri;
+      assert.match(
+        (await client.readResource({ uri })).contents[0].text,
+        /本地模型/,
+      );
+      assert(
+        (await call("local_panel_action", { panel: "fake", action: "unload" }))
+          .isError,
+      );
+      const panel = opened._meta.panel;
+      assert(
+        (await call("local_panel_action", { panel, action: "exec" })).isError,
+      );
+      const result = await call("local_panel_action", {
+        panel,
+        action: "ask",
+        task: "test",
+        model: "swift-qwen4-q5",
+      });
+      assert.equal(result.structuredContent.reply, "summary");
+      assert.equal(result.structuredContent.stats.length, 1);
+      assert(!JSON.stringify(result.structuredContent.stats).includes("test"));
+      const model = "swift-qwen4-q5";
+      const tuning = {maxTurns:1, temperature:0, maxTokens:131072, timeoutSec:900, reasoningEffort:"xhigh"};
+      const tune = values => call("local_panel_action",{panel,model,action:"tune",tuning:values});
+      for (const invalid of [{maxTurns:41},{temperature:-1},{timeoutSec:901},{maxTokens:131073},{reasoningEffort:"bad"}])
+        assert((await tune({...tuning,...invalid})).isError);
+      assert.deepEqual((await tune(tuning)).structuredContent.models[0].tuning, tuning);
+      assert.deepEqual((await call("open_local_proxy")).structuredContent.models[0].tuning,tuning);
+      const search = await call("local_panel_action",{panel,model,action:"ask",task:"search-test abc abc"});
+      assert.equal(search.structuredContent.stats[0].steps,1);
+      assert.equal(JSON.parse(seen.at(-1).messages.at(-1).content).count,2);
+      assert(!seen.at(-1).tools);
+      assert.equal(seen.at(-1).temperature,0);
+      assert.equal(seen.at(-1).max_tokens,131072);
+      assert.equal(seen.at(-1).reasoning_effort,"xhigh");
+      seen.length = 0;
       assert(
         (await client.callTool({ name: "app_reveal_key", arguments: {} }))
           .isError,
@@ -73,6 +126,7 @@ for (const codex of [true, false])
     const data = path.join(dir, "data.txt");
     fs.writeFileSync(data, "🌲第一版");
     assert.equal((await ask("one")).content[0].text, "summary");
+    if (codex) assert.equal(seen[0].reasoning_effort, "xhigh");
     await ask("two");
     function prefix(payload) {
       const { message, chars } = payload.strata_prefix;

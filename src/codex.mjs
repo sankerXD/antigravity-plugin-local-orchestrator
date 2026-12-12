@@ -1,3 +1,4 @@
+import { connections } from "./connection.mjs";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -15,18 +16,18 @@ const settings = path.join(
   "local-orchestrator",
   "codex.json",
 );
-const file =
-  option("config") ||
-  (fs.existsSync(settings)
-    ? settings
-    : path.join(os.homedir(), ".dsh", "local-proxy", "config.json"));
+const dsh = path.join(os.homedir(), ".dsh", "local-proxy", "config.json");
+const file = option("config") || settings;
 const store = {
+  connection: connections(file, dsh, option("ssh"), !option("config")),
   loadConfig() {
-    const raw = JSON.parse(fs.readFileSync(file, "utf8"));
+    const source = option("config") || fs.existsSync(file) ? file : dsh;
+    const raw = fs.existsSync(source) ? JSON.parse(fs.readFileSync(source, "utf8")) : {};
     // Only reuse DSH credentials with its own endpoint or an explicitly configured SSH alias.
     const sshHost = option("ssh") || raw.sshHost;
     const endpoint =
-      raw.useDshCredentials === true && (sshHost || raw.baseUrl?.startsWith("https://"))
+      raw.useDshCredentials === true &&
+      (sshHost || raw.baseUrl?.startsWith("https://"))
         ? JSON.parse(
             fs.readFileSync(
               path.join(os.homedir(), ".dsh", "local-proxy", "config.json"),
@@ -40,9 +41,9 @@ const store = {
       baseUrl: endpoint.baseUrl,
       apiKey: raw.apiKey ?? endpoint.apiKey,
       selectedModel: raw.selectedModel || endpoint.selectedModel,
+      contextLimits: raw.contextLimits,
       workspaceRoot: option("root") || raw.workspaceRoot,
-      maxTokens: 4096,
-      reasoningEffort: "low",
+      modelSettings: source === file ? raw.modelSettings || {} : {},
       sshHost,
     };
   },
