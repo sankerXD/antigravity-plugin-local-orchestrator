@@ -1,3 +1,4 @@
+import { autonomous, project } from "./autonomous.mjs";
 import { modes } from "./review.mjs";
 import { tuningSchema, tuningFor } from "./tuning.mjs";
 import { channel } from "./connection.mjs";
@@ -8,7 +9,7 @@ import { ReadResourceRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { fetchModels, warmupModel, unloadLlamaSwap } from "./client.mjs";
 import { analyze, modelIds } from "./analysis.mjs";
 
-const uri = "ui://local-proxy/console-v2.html";
+const uri = "ui://local-proxy/console-v5.html";
 const resource = {
   uri,
   name: "本地模型管理",
@@ -45,6 +46,8 @@ export function createPanel(server, store) {
             enum: ["refresh", "warm", "unload", "ask", "save", "tune"],
           },
           model: { type: "string" },
+          online: {type:"boolean"},
+          folder: {type:"string", maxLength:512},
           permission: { type: "string", enum: modes },
           tuning: tuningSchema,
           box: { type: "string", maxLength: 16384 },
@@ -89,7 +92,7 @@ export function createPanel(server, store) {
       throw Error("Unknown action");
     let connection = store.connection.info();
     let data, cfg, offline = false;
-    if (!opening && state.url !== connection?.url)
+    if (!opening && (state.url !== connection?.url || (args.folder !== undefined && state.root !== store.loadConfig().workspaceRoot)))
       throw Error("服务地址已更改，请重新打开面板");
     if (action === "save") {
       data = await store.connection.save(state.channel.open(args.box), state.url);
@@ -117,6 +120,7 @@ export function createPanel(server, store) {
       cfg = {};
       data = { models: [] };
     }
+    state.root = cfg.workspaceRoot;
     const model = opening || action === "save" ? cfg.selectedModel : args.model;
     if (!["refresh","save"].includes(action) && !data.models.some((m) => m.id === model))
       throw Error("请重新选择模型");
@@ -131,21 +135,29 @@ export function createPanel(server, store) {
       else await unloadLlamaSwap(cfg);
       data = await probe();
     }
-    let reply, request;
+    let reply, request, operations;
     if (action === "ask") {
       if (typeof args.task !== "string" || args.task.length > 16000)
         throw Error("任务长度上限为 16000 字符");
+      const worker = args.folder === undefined ? null :
+        await autonomous(project(cfg.workspaceRoot,args.folder),args.permission,signal,args.online);
+      operations = worker?.log;
+      try {
       const r = await analyze(
         cfg,
         { task: args.task, model, permission: args.permission },
         null,
         signal,
-        true,
+        true, worker,
       );
       reply = r.content[0].text;
       request = r._meta.request;
       state.stats.unshift({ ...r._meta.metrics, at: Date.now() });
       state.stats.length = Math.min(10, state.stats.length);
+      } catch (e) {
+        if (!worker) throw e;
+        reply = "任务中断，已执行的操作不会回滚。"+e.message;
+      }
     }
     const models = data.models.map(({ id, name, status }) => ({
       id,
@@ -161,6 +173,7 @@ export function createPanel(server, store) {
       latency: data.latencyMs,
       manage: !!data.isLlamaSwap,
       stats: state.stats,
+      operations,
       reply,
       request,
     };
@@ -177,7 +190,7 @@ export function createPanel(server, store) {
         },
       ],
       structuredContent: view,
-      _meta: { panel: id, connection, publicKey: state.channel.publicKey },
+      _meta: { panel: id, root: process.platform === "darwin" ? cfg.workspaceRoot : undefined, connection, publicKey: state.channel.publicKey },
     };
   }
   return { tools, call, resources: [resource] };

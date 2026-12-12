@@ -19,7 +19,7 @@ import {
 
 import { analyze, analysisTool } from "./analysis.mjs";
 
-const APP_URI = "ui://local-orchestrator/app.html";
+const APP_URI = "ui://local-orchestrator/app-v2.html";
 
 function parseDataDir() {
   for (const arg of process.argv.slice(2)) {
@@ -40,7 +40,7 @@ const store = new Store(parseDataDir());
 const workerManager = new LocalWorkerManager(store);
 
 const server = new Server(
-  { name: "local-orchestrator", version: "1.6.1" },
+  { name: "local-orchestrator", version: "1.7.0" },
   {
     capabilities: {
       tools: {},
@@ -268,6 +268,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
           temperature: { type: "number" },
           reasoningEffort: { type: "string", enum: ["", "none", "low", "medium", "high", "xhigh"] },
           autoEnableNewSession: { type: "string", enum: ["off", "once", "always"] },
+          webSearch: { type: "boolean" },
           stripThinking: { type: "boolean" },
           systemPromptExtra: { type: "string" },
         },
@@ -610,6 +611,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request, {signal}) => {
       if (args.temperature !== undefined) patch.temperature = Number(args.temperature);
       if (typeof args.reasoningEffort === "string") patch.reasoningEffort = args.reasoningEffort;
       if (typeof args.autoEnableNewSession === "string") patch.autoEnableNewSession = args.autoEnableNewSession;
+      if (typeof args.webSearch === "boolean") patch.webSearch = args.webSearch;
       if (typeof args.stripThinking === "boolean") patch.stripThinking = args.stripThinking;
       if (typeof args.systemPromptExtra === "string") patch.systemPromptExtra = args.systemPromptExtra;
 

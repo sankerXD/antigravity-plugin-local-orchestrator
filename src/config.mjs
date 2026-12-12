@@ -13,6 +13,7 @@ export const DEFAULT_CONFIG = {
   temperature: 1,
   reasoningEffort: "", // "" (server default) | "none" | "low" | "medium" | "high" | "xhigh"
   autoEnableNewSession: "off", // "off" | "once" | "always"
+  webSearch: true,
   stripThinking: true,
   systemPromptExtra: "",
   cachedModels: [],
@@ -101,6 +102,7 @@ export class Store {
       temperature: cfg.temperature,
       reasoningEffort: cfg.reasoningEffort || "",
       autoEnableNewSession: cfg.autoEnableNewSession || "off",
+      webSearch: cfg.webSearch !== false,
       stripThinking: Boolean(cfg.stripThinking),
       systemPromptExtra: cfg.systemPromptExtra || "",
       cachedModels: Array.isArray(cfg.cachedModels) ? cfg.cachedModels : [],

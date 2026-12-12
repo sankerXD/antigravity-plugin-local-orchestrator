@@ -14,7 +14,7 @@ import { fetchModels } from "./client.mjs";
 
 export function core(store, dsh = false) {
   const server = new Server(
-    { name: "local-orchestrator", version: "1.6.1" },
+    { name: "local-orchestrator", version: "1.7.0" },
     { capabilities: { tools: {}, resources: {} } },
   );
   const workers = dsh ? new LocalWorkerManager(store) : null;

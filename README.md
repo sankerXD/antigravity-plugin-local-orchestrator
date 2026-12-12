@@ -2,10 +2,10 @@
 
 Antigravity 插件：将云端 Antigravity 设为 **Orchestrator（主控编排器）**，在会话中把重上下文子任务（大范围代码调研、批量写/改代码、补测试、写文档、跑终端排查命令等）派发给你的本地大模型执行（如 `llama-swap`、Ollama、vLLM、LM Studio 或任意 OpenAI 兼容接口）。本地模型独立完成多轮工具循环后仅返回精简结构化汇报，最大程度节省云端 Token。
 
-## MCP 与三个客户端（v1.6.1）
+## MCP 与三个客户端（v1.7.0）
 
 - **Antigravity** 沿用 mcp_config.json、dist/server.cjs 和原面板。local_dispatch_task 支持多轮工具与 resume_task_id。local_analyze_files 直接读取指定文件、一次性回答，不启动 Agent。
-- **[Codex 插件](codex/README.md)** 提供独立的 stdio 入口和本地模型面板，支持连接设置、按模型保存参数、查看用量和转交审批。子代理只读。通过 Codex marketplace 安装，或注册 codex/server.cjs。无需 npm install。
+- **[Codex 插件](codex/README.md)** 提供独立的 stdio 入口和本地模型面板，支持连接设置、按模型保存参数、查看用量和转交审批。默认只读，macOS 面板可按任务开启自主完成，选择读写或执行权限。通过 Codex marketplace 安装，或注册 codex/server.cjs。无需 npm install。
 - **[DSH](https://github.com/sankerXD/dsh-plugin-local-proxy)** 使用 SDK 的 InMemoryTransport，保留会话开关和面板。src/dsh.mjs 是适配器入口。三个入口共享分析代码，DSH 和 Antigravity 共用多轮执行器。每个客户端独立运行，配置与任务记录分开。
 
 ### 重复分析同一批文件
@@ -66,3 +66,13 @@ npm run build
 MIT
 
 使用私有 CA 或自签证书时，按 [HTTPS 证书说明](codex/README.md#使用私有-https-证书) 配置每个主机和端口的证书。适用于 Antigravity、Codex 和同步了新版 MCP 的 DSH。
+
+### Web search and language / 联网搜索与语言
+
+Antigravity and DSH enable web search by default for delegated tool tasks. Save the checkbox in advanced settings to disable it. Searches and result reads share six calls per dispatch. Public queries go to Bing, Stack Overflow or GitHub. For sensitive projects, turn search off. The setting controls dedicated lookup tools only. It does not restrict network access from shell commands.
+
+Antigravity 和 DSH 的多轮任务默认开启联网搜索。可在高级设置中关闭并保存。每次派发合计最多搜索和阅读 6 次。搜索词会发送给 Bing、Stack Overflow 或 GitHub。敏感项目请关闭。此开关只控制专用搜索工具，不限制终端命令的网络访问。
+
+The Codex and Antigravity panels follow the host locale and fall back to browser language. Chinese locales use Chinese, other locales use English. Model names, user input, external messages and tool output retain their original language.
+
+Codex 和 Antigravity 面板优先跟随宿主语言，未提供时使用浏览器语言。中文环境显示中文，其余环境显示英文。模型名称、用户输入、外部消息和工具输出保留原文。

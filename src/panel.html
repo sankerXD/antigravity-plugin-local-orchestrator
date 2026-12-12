@@ -122,6 +122,10 @@
     #permissions [aria-pressed=true] {background:var(--bg);border-color:var(--line);color:var(--accent);font-weight:600}
     #permissions #full_exec[aria-pressed=true] {color:light-dark(#994207,#ffbd82);border-color:#df9863}
     #scope {display:block;margin:6px 0 12px}
+    #project {background:var(--sub);padding:10px;border-radius:10px;margin:8px 0}
+    #folder {display:block;width:100%;margin:6px 0}
+    #root,#actions {overflow-wrap:anywhere;white-space:pre-wrap}
+    #auto {accent-color:var(--accent)}
     #name {
       margin: 6px 0 13px;
       display: block;
@@ -280,13 +284,20 @@
         ><small id="tokens">尚未运行</small>
       </div>
     </div>
-    <div class="row"><label for="task">交给本地子代理</label><small style="margin-left:auto">权限仅限本面板</small></div>
+    <div class="row"><label for="task">交给本地子代理</label><label id="autolabel" hidden style="margin-left:auto"><input type="checkbox" id="auto"> 自主完成</label></div>
     <div id="permissions" role="group" aria-label="子代理权限">
       <button id="read_only" aria-pressed="true">只读</button>
       <button id="edit_files" aria-pressed="false">读写</button>
       <button id="full_exec" aria-pressed="false">执行</button>
     </div>
     <small id="scope" role="status"></small>
+    <section id="project" hidden>
+      <small id="root"></small>
+      <input id="folder" placeholder="填写已有项目子目录" aria-label="项目子目录" maxlength="512" autocomplete="off">
+      <label><input type="checkbox" id="online" checked> 遇到困难时联网搜索</label>
+      <small id="webhint" style="display:block;margin:4px 0">搜索词会发往 Bing、Stack Overflow 或 GitHub。每次任务最多查 6 次。</small>
+      <small>在 Mac 上运行，终端禁网。文件内容和命令输出会发送给所选模型。请只选择可信、无密钥的项目。</small>
+    </section>
     <textarea
       rows="3"
       id="task"
@@ -294,15 +305,16 @@
       placeholder="输入问题或粘贴要分析的内容。需要项目文件时，请在聊天中指定文件。"
     ></textarea>
     <div class="row">
-      <small>仅发送输入框中的内容及追问</small><button id="go">派发任务</button>
+      <small id="disclosure">仅发送输入框中的内容及追问</small><button hidden id="stop">停止</button><button id="go">派发任务</button>
     </div>
     <div role="status" id="note"></div>
     <div id="result"></div>
+    <details hidden id="audit"><summary>本次操作与退出码</summary><pre id="actions"></pre></details>
     <details>
       <summary>本面板最近任务</summary>
       <div id="history"></div>
     </details>
-    <footer>子代理只提建议 · 写入和命令由当前 Codex 会话审核并操作</footer>
+    <footer id="policy">子代理只提建议 · 写入和命令由当前 Codex 会话审核并操作</footer>
     <dialog id="dialog">
       <h2 id="title"></h2>
       <p id="message"></p>
